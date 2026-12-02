@@ -13,73 +13,94 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-32 sm:pt-40 lg:pt-40 pb-16 sm:pb-24 overflow-hidden bg-transparent"
+      className="relative pt-28 sm:pt-36 pb-10 sm:pb-14 overflow-hidden bg-transparent"
     >
-      {/* Studio Ambient Center Warmth */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(223,202,159,0.045)_0%,transparent_70%)] pointer-events-none -z-10" />
+      {/* Subtle Apple-style Monochrome Spotlight */}
+      <div
+        className="absolute top-12 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full pointer-events-none -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 72%)",
+        }}
+      />
 
       <div className="container-custom relative z-10 text-center">
-        {/* 1. Technical Eyebrow */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#DFCA9F]/20 bg-[#DFCA9F]/[0.05] mb-5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#DFCA9F] animate-pulse" />
-          <span className="text-[10px] font-mono tracking-widest uppercase text-[#DFCA9F] font-semibold">
-            Predictable 30-Day Production Sprints
+        {/* Eyebrow */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-medium text-[#D1D1D6] mb-5">
+          <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
+          <span>Custom Apps &amp; Software for Non-Technical Founders</span>
+        </div>
+
+        {/* Apple-Style Crisp Gradient Headline */}
+        <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-display font-semibold tracking-tight leading-[1.06] max-w-4xl mx-auto text-balance mb-5">
+          <span className="text-white">Turn your idea into a real app. </span>
+          <span className="bg-gradient-to-b from-white via-[#F5F5F7] to-[#8E8E93] bg-clip-text text-transparent">
+            Own everything from Day 1.
           </span>
-        </div>
+        </h1>
 
-        {/* 2. Grand Headline (Renders Immediately for Fast LCP) */}
-        <div className="pb-2 mb-4 sm:mb-6">
-          <h1 className="text-3xl sm:text-6xl lg:text-7xl xl:text-[5rem] font-display font-bold tracking-normal text-white leading-[1.1] sm:leading-[1.08] max-w-5xl mx-auto text-balance">
-            Turn your product idea into a{" "}
-            <span className="relative inline-block italic text-gold-shimmer px-1.5 sm:px-2 font-bold pr-2.5 sm:pr-3.5">
-              live, payment-ready
-              <span className="absolute -bottom-1 left-1 right-2 h-[2px] bg-gradient-to-r from-transparent via-[#DFCA9F]/60 to-transparent pointer-events-none" />
-            </span>{" "}
-            MVP in 30 days.
-          </h1>
-        </div>
-
-        {/* 3. Punchy Subhead */}
-        <p className="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed mb-9 font-normal">
-          We architect, design, and ship production-grade Web &amp; Mobile MVPs for ambitious founders. Fixed timeline. 100% source code &amp; IP ownership.
+        {/* Subhead */}
+        <p className="text-base sm:text-lg text-[#A1A1A6] max-w-2xl mx-auto leading-relaxed mb-8 font-normal">
+          Web apps, mobile apps, and internal business tools built directly in your own accounts. No full-time tech team needed, and no paying ₹5L+ upfront to an agency.
         </p>
 
-        {/* 4. Primary & Secondary CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10 w-full max-w-lg mx-auto">
+        {/* Primary & Secondary CTAs */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10 w-full max-w-lg mx-auto">
           <button
             type="button"
-            onClick={() => scrollToSection("#contact")}
-            className="w-full sm:w-auto btn-primary py-4 px-8 text-xs sm:text-sm font-semibold tracking-wider uppercase flex items-center justify-center gap-2 group cursor-pointer kinetic-btn shadow-[0_12px_40px_rgba(223,202,159,0.4)] hover:shadow-[0_18px_50px_rgba(223,202,159,0.55)] transition-shadow whitespace-nowrap"
+            onClick={() => scrollToSection("#estimator")}
+            className="w-full sm:w-auto btn-primary py-3.5 px-7 text-sm whitespace-nowrap"
           >
-            <span>Start Your 30-Day Sprint</span>
-            <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 font-bold">
-              →
-            </span>
+            <span>Estimate Your Scope &amp; Cost</span>
+            <span>→</span>
           </button>
 
           <button
             type="button"
-            onClick={() => scrollToSection("#work")}
-            className="w-full sm:w-auto btn-secondary py-4 px-7 text-xs sm:text-sm font-semibold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer kinetic-btn hover:border-white/30 transition-all whitespace-nowrap"
+            onClick={() => scrollToSection("#process")}
+            className="w-full sm:w-auto btn-secondary py-3.5 px-7 text-sm whitespace-nowrap"
           >
-            <span>See Shipped Work</span>
-            <span className="text-zinc-500">↓</span>
+            <span>How Milestone Protection Works</span>
           </button>
         </div>
 
-        {/* 5. Quick Guarantees Pill Bar */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-zinc-400">
-          <span className="flex items-center gap-1.5 hover:text-white transition-colors">
-            <span className="text-[#DFCA9F]">✓</span> 30-Day Fixed-Timeline MVP
-          </span>
-          <span className="text-zinc-700 hidden sm:inline">·</span>
-          <span className="flex items-center gap-1.5 hover:text-white transition-colors">
-            <span className="text-[#DFCA9F]">✓</span> Fixed Fees From ₹1.49L
-          </span>
-          <span className="text-zinc-700 hidden sm:inline">·</span>
-          <span className="flex items-center gap-1.5 hover:text-white transition-colors">
-            <span className="text-[#DFCA9F]">✓</span> 100% Code &amp; IP Ownership
-          </span>
+        {/* Compact Apple-Style Key Protections Strip */}
+        <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+          <div className="p-4 rounded-2xl bg-[#0A0A0C] border border-white/10">
+            <div className="text-xs font-mono text-[#8E8E93] uppercase tracking-wider">
+              Fair Starting Floor
+            </div>
+            <div className="text-base font-display font-semibold text-white mt-1">
+              From ₹45,000
+            </div>
+            <div className="text-xs text-[#A1A1A6] mt-0.5">
+              Priced by what you need, never padded with extras.
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#0A0A0C] border border-white/10">
+            <div className="text-xs font-mono text-[#8E8E93] uppercase tracking-wider">
+              Milestone Protection
+            </div>
+            <div className="text-base font-display font-semibold text-white mt-1">
+              40% · 30% · 30%
+            </div>
+            <div className="text-xs text-[#A1A1A6] mt-0.5">
+              Pay only as you see real working progress.
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#0A0A0C] border border-white/10">
+            <div className="text-xs font-mono text-[#8E8E93] uppercase tracking-wider">
+              Zero Lock-In
+            </div>
+            <div className="text-base font-display font-semibold text-white mt-1">
+              Day-1 Ownership
+            </div>
+            <div className="text-xs text-[#A1A1A6] mt-0.5">
+              All code and accounts stay in your name.
+            </div>
+          </div>
         </div>
       </div>
     </section>

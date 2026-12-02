@@ -1,124 +1,92 @@
 "use client";
 
 import ScrollReveal from "./scroll-reveal";
-export default function Process() {
 
+export default function Process() {
   const steps = [
     {
       number: "01",
-      period: "WEEK 1",
-      title: "Scope & Prototype",
-      desc: "We isolate your single revenue workflow and map it into clickable, high-fidelity UI and a locked architecture blueprint.",
-      tag: "Design Spec",
+      period: "WEEK 1 · 40% KICKOFF",
+      title: "Clear Plan & Screen Designs",
+      desc: "We strip away unnecessary features, map out your core customer flow, and agree on a fixed milestone schedule and price before writing code.",
+      tag: "Locked Scope & Price",
     },
     {
       number: "02",
-      period: "WEEKS 2 – 3",
-      title: "Full-Stack Build",
-      desc: "We engineer the frontend, relational database, user authentication, and live Stripe/Razorpay payment rails with live staging previews.",
-      tag: "Production Code",
+      period: "BUILD WEEKS · 30% PREVIEW",
+      title: "Weekly Working Preview",
+      desc: "Every week you get a private working link to click through real features like user sign-in, dashboards, and payments, so you never wonder what is happening.",
+      tag: "Live Weekly Progress",
     },
     {
       number: "03",
-      period: "WEEK 4",
-      title: "Launch & IP Handover",
-      desc: "We deploy to your custom domain, test live transactions, and transfer 100% of the GitHub repo and accounts to you.",
-      tag: "Day 30 Live",
+      period: "LAUNCH · 30% HANDOVER",
+      title: "Full Code & Account Handover",
+      desc: "We launch on your custom domain, verify live customer payments into your bank account, and hand over 100% of the code and hosting accounts.",
+      tag: "You Own Everything",
     },
   ];
-
-  // Fast, layout-thrash-free mouse spotlight handler
-  const handleSpotlight = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.currentTarget.style.setProperty("--mouse-x", `${e.nativeEvent.offsetX}px`);
-    e.currentTarget.style.setProperty("--mouse-y", `${e.nativeEvent.offsetY}px`);
-  };
 
   return (
     <section
       id="process"
-      className="relative py-16 sm:py-24 overflow-hidden bg-transparent scroll-mt-24"
+      className="relative py-10 sm:py-14 overflow-hidden bg-transparent scroll-mt-24"
     >
-      {/* Background Subtle Ambient Glow (Soft diffused) */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[350px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(223,202,159,0.025)_0%,transparent_70%)] pointer-events-none -z-10" />
-
       <div className="container-custom relative z-10">
         <div className="max-w-5xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-12 sm:mb-16">
+          <div className="text-center mb-12 sm:mb-14">
             <ScrollReveal variant="fade-lift">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DFCA9F]" />
-                <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-300">
-                  Predictable 30-Day Sprint
-                </span>
+              <div className="studio-badge mb-3.5">
+                <span>How Milestone Protection Works</span>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal variant="clip" as="h2" className="mb-4">
-              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal text-white">
-                From concept to live paying users in{" "}
-              </span>
-              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal text-gold-gradient block sm:inline">
-                30 days.
+            <ScrollReveal variant="clip" as="h2" className="mb-3">
+              <span className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-[#F5F5F7]">
+                Three clear steps. Zero blind payments.
               </span>
             </ScrollReveal>
 
-            <ScrollReveal variant="fade-lift" delay={120}>
-              <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
-                No endless meetings or vanishing developers. Three clear milestones to get your product in front of real customers.
+            <ScrollReveal variant="fade-lift" delay={80}>
+              <p className="text-sm sm:text-base text-[#A1A1A6] max-w-xl mx-auto leading-relaxed">
+                You never pay 100% upfront, and your code lives in your own account from Day 1.
               </p>
             </ScrollReveal>
           </div>
 
-          {/* Connected Timeline Grid */}
-          <div className="relative">
-            {/* Desktop Timeline Connecting Laser Track */}
-            <div className="hidden md:block absolute top-[4.5rem] left-[15%] right-[15%] h-[1px] bg-white/[0.08] -z-0 pointer-events-none overflow-hidden">
-              <div className="process-laser-pulse w-1/3 h-full bg-gradient-to-r from-transparent via-[#DFCA9F] to-transparent opacity-80" />
-            </div>
-
-            {/* 3-Step Cards Grid with Mouse Spotlight & Staggered Reveal */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-stretch relative z-10">
-              {steps.map((step, idx) => (
-                <ScrollReveal key={step.number} variant="fade-lift" delay={100 + idx * 110}>
-                  <div
-                    onMouseMove={handleSpotlight}
-                    className="spotlight-card h-full p-7 rounded-2xl liquid-glass liquid-lens hover:border-white/[0.22] transition-all flex flex-col justify-between group tab-spring cursor-pointer"
-                  >
-                    <div>
-                      {/* Top Row: Number + Timeline Marker */}
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="relative">
-                          <span className="text-3xl sm:text-4xl font-display font-bold text-[#DFCA9F] group-hover:drop-shadow-[0_0_12px_rgba(223,202,159,0.5)] transition-all">
-                            {step.number}
-                          </span>
-                          {/* Connecting Step Dot Indicator */}
-                          <span className="hidden md:inline-block absolute -top-1 -right-3 w-1.5 h-1.5 rounded-full bg-[#DFCA9F]/60" />
-                        </div>
-                        <span className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300">
-                          {step.period}
-                        </span>
-                      </div>
-
-                      <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-2.5 group-hover:text-[#F5ECDA] transition-colors">
-                        {step.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal">
-                        {step.desc}
-                      </p>
-                    </div>
-
-                    <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-[#DFCA9F] flex items-center gap-1.5">
-                        <span>✓</span> {step.tag}
+          {/* 3-Step Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+            {steps.map((step, idx) => (
+              <ScrollReveal key={step.number} variant="fade-lift" delay={80 + idx * 80}>
+                <div className="apple-card h-full p-6 sm:p-7 rounded-2xl flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="text-3xl font-display font-semibold text-[#F5F5F7]">
+                        {step.number}
                       </span>
-                      <span className="text-xs text-zinc-500 font-mono">Fixed Milestone</span>
+                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-[#A1A1A6]">
+                        {step.period}
+                      </span>
                     </div>
+
+                    <h3 className="text-lg sm:text-xl font-display font-semibold text-[#F5F5F7] mb-2.5">
+                      {step.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#A1A1A6] leading-relaxed">
+                      {step.desc}
+                    </p>
                   </div>
-                </ScrollReveal>
-              ))}
-            </div>
+
+                  <div className="pt-5 mt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#F5F5F7]">
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-[#A1A1A6]">✓</span> {step.tag}
+                    </span>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </div>

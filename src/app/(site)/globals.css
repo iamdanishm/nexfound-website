@@ -1,53 +1,16 @@
 @import "tailwindcss";
 
-/* ============================================
-    NEXFOUND AWARD-WINNING STUDIO DESIGN SYSTEM
-    Inspired by MetaLab, Linear, and Awwwards SOTY
-    ============================================ */
-
 @theme {
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-clash), var(--font-jakarta), system-ui, sans-serif;
-  --font-serif: var(--font-clash), sans-serif;
-
-  /* OBSIDIAN & TITANIUM VOID SURFACES (Porsche Design / Apple Pro) */
-  --color-obsidian-950: #030305;
-  --color-obsidian-900: #060609;
-  --color-obsidian-850: #0a0a0f;
-  --color-obsidian-800: #0f0f15;
-  --color-obsidian-700: #15151e;
-  --color-obsidian-600: #1d1d28;
-
-  /* SIGNATURE METALLIC CHAMPAGNE GOLD (Matching "NF" Monogram) */
-  --color-gold-300: #f5ecda;
-  --color-gold-400: #eadbb6;
-  --color-gold-500: #dfca9f;
-  --color-gold-600: #c5a86e;
-  --color-gold-700: #9e824c;
-
-  /* PLATINUM TITANIUM CHROME */
-  --color-titanium-100: #ffffff;
-  --color-titanium-200: #f8fafc;
-  --color-titanium-300: #f1f5f9;
-  --color-titanium-400: #e2e8f0;
-  --color-titanium-500: #cbd5e1;
-  --color-titanium-600: #94a3b8;
-  --color-titanium-700: #64748b;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
 }
-
-/* ============================================
-    BASE CSS RESET & ATMOSPHERE
-    ============================================ */
 
 :root {
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-clash), var(--font-jakarta), system-ui, sans-serif;
-  --font-serif: var(--font-clash), sans-serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
 }
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -55,7 +18,7 @@ html {
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #030305;
+  background-color: #000000;
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
@@ -65,8 +28,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #030305;
-  color: #f1f5f9;
+  background-color: #000000;
+  color: #F5F5F7;
   font-family: var(--font-sans);
   line-height: 1.6;
   overflow-x: hidden;
@@ -76,388 +39,109 @@ body {
 }
 
 ::selection {
-  background: rgba(223, 202, 159, 0.25);
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
 
-/* ============================================
-    STUDIO ARCHITECTURAL PANELS & CARDS
-    ============================================ */
-
-/* Precision Architectural Panel */
-.studio-panel {
-  background: #090A0E;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* Apple-Inspired Monochrome Surfaces */
+.apple-card {
+  background: #0A0A0C;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.studio-panel-interactive {
-  background: #090A0E;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.apple-card-elevated {
+  background: #0D0D10;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.studio-panel-interactive:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
-}
-
-/* Mouse-Tracking Spotlight Border (Bento Glow) */
-.spotlight-card {
-  position: relative;
-  background: #090A0E;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(380px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-      rgba(223, 202, 159, 0.3),
-      transparent 50%);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  z-index: 2;
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* Atmospheric Ambient Gold Halo */
-.ambient-gold-halo {
-  position: absolute;
-  width: 650px;
-  height: 420px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(223, 202, 159, 0.09) 0%, rgba(223, 202, 159, 0.02) 45%, transparent 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Sleek Obsidian Glass (Linear/MetaLab Caliber) */
-.glass-obsidian {
-  background: rgba(10, 11, 16, 0.85);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-/* VisionOS / Liqui Design Liquid Glass (GPU-friendly for mobile WebViews) */
 .liquid-glass {
-  background: rgba(10, 11, 18, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.2),
-    0 20px 44px -12px rgba(0, 0, 0, 0.8),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.16);
+  background: #0A0A0C;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 header .liquid-glass {
-  background: rgba(10, 11, 18, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 10, 12, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Refractive Lens Edge (Simulates curved glass refraction) */
-.liquid-lens {
-  position: relative;
-  overflow: hidden;
-}
-
-.liquid-lens::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.4) 25%,
-      rgba(223, 202, 159, 0.6) 50%,
-      rgba(255, 255, 255, 0.4) 75%,
-      transparent 100%);
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* Kinetics-Style Tactile Spring Button Feedback */
-.kinetic-btn {
-  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.2s ease;
-  will-change: transform;
-}
-
-.kinetic-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-}
-
-.kinetic-btn:active {
-  transform: translateY(1.5px) scale(0.96);
-  transition-duration: 0.08s;
-}
-
-/* 21st.dev Animated Iridescent Border Beam */
-@property --beam-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes beam-spin {
-  to {
-    --beam-angle: 360deg;
-  }
-}
-
-.border-beam-flagship {
-  position: relative;
-}
-
-.border-beam-flagship::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.25px;
-  background: conic-gradient(from var(--beam-angle, 0deg),
-      transparent 0deg,
-      rgba(223, 202, 159, 0.85) 60deg,
-      rgba(255, 255, 255, 0.95) 90deg,
-      rgba(223, 202, 159, 0.85) 120deg,
-      transparent 180deg);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: beam-spin 4.5s linear infinite;
-  z-index: 1;
-}
-
-/* Technical Monospace Eyebrow / Tag */
+/* Neutral Eyebrow Pill */
 .studio-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.3rem 0.85rem;
+  padding: 0.35rem 0.9rem;
   border-radius: 9999px;
-  background: rgba(223, 202, 159, 0.05);
-  border: 1px solid rgba(223, 202, 159, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #DFCA9F;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #A1A1A6;
 }
 
-.mono-tag {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #94A3B8;
-}
-
-/* Radiant Champagne Gold Accent Text */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #FFFFFF 20%, #F5ECDA 55%, #DFCA9F 85%, #CBB58A 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Kinetic Gold Light-Sweep Reflection */
-@keyframes goldShimmer {
-  0% {
-    background-position: 120% 0;
-  }
-
-  100% {
-    background-position: -120% 0;
-  }
-}
-
-.text-gold-shimmer {
-  background: linear-gradient(95deg,
-      #C5A86E 0%,
-      #D8BE8E 20%,
-      #C5A86E 35%,
-      #FFF8E1 46%,
-      #FFFFFF 50%,
-      #FFF8E1 54%,
-      #C5A86E 65%,
-      #D8BE8E 80%,
-      #C5A86E 100%);
-  background-size: 260% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: goldShimmer 2.4s linear infinite;
-  display: inline-block;
-  filter: drop-shadow(0 2px 14px rgba(223, 202, 159, 0.4));
-}
-
-/* Editorial Headline & Display Typography */
+/* Restrained Display Typography */
 .font-display {
   font-family: var(--font-display);
-  word-spacing: 0.06em;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.025em;
 }
 
-h1.font-display,
-h2.font-display,
-h3.font-display {
-  word-spacing: 0.06em;
-  letter-spacing: 0.005em;
-}
-
-.headline-display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.005em;
-  word-spacing: 0.06em;
-  line-height: 1.06;
-}
-
-.headline-serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-}
-
-/* ============================================
-    HIGH-CONTRAST STUDIO BUTTONS (MATCHING LOGO)
-    ============================================ */
-
-/* Primary Button: Champagne Gold Gradient with Tactile Spring Physics */
+/* Monochrome High-Contrast Buttons */
 .btn-primary {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.85rem;
+  padding: 0.85rem 1.75rem;
   border-radius: 9999px;
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  word-spacing: 0.22em;
-  color: #07070A;
-  background: linear-gradient(135deg, #F5ECDA 0%, #DFCA9F 50%, #CBB58A 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 10px 25px -5px rgba(223, 202, 159, 0.35), 0 0 15px rgba(223, 202, 159, 0.2);
-  transition:
-    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.2s ease,
-    color 0.2s ease;
-  will-change: transform;
+  color: #000000;
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
   user-select: none;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px) scale(1.015);
-  background: linear-gradient(135deg, #FFFFFF 0%, #F5ECDA 50%, #DFCA9F 100%);
-  box-shadow: 0 16px 35px -5px rgba(223, 202, 159, 0.5), 0 0 25px rgba(223, 202, 159, 0.3);
-  color: #000000;
+  background: #E5E5EA;
 }
 
 .btn-primary:active {
-  transform: translateY(1.5px) scale(0.955) !important;
-  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(223, 202, 159, 0.55), inset 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  transform: scale(0.98);
 }
 
-/* Secondary Button: Frosted Obsidian Glass with Tactile Spring Physics */
 .btn-secondary {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.85rem;
+  padding: 0.85rem 1.75rem;
   border-radius: 9999px;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  word-spacing: 0.22em;
-  color: #F5ECDA;
-  background: rgba(223, 202, 159, 0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(223, 202, 159, 0.15);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  transition:
-    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-  will-change: transform;
+  color: #F5F5F7;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
   cursor: pointer;
 }
 
 .btn-secondary:hover {
-  transform: translateY(-2px) scale(1.015);
-  background: rgba(223, 202, 159, 0.08);
-  border-color: rgba(223, 202, 159, 0.35);
-  color: #ffffff;
-  box-shadow: 0 16px 35px -5px rgba(0, 0, 0, 0.7), 0 0 15px rgba(223, 202, 159, 0.15);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .btn-secondary:active {
-  transform: translateY(1.5px) scale(0.955) !important;
-  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(223, 202, 159, 0.4) !important;
+  transform: scale(0.98);
 }
 
-/* Universal Tactile Spring Physics for All Clickable Elements */
-.btn-spring,
-button:not(.no-spring),
-.tab-spring {
-  transition:
-    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.25s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-  will-change: transform;
-  user-select: none;
-}
-
-.btn-spring:active,
-button:not(.no-spring):active,
-.tab-spring:active {
-  transform: translateY(1.5px) scale(0.96) !important;
-  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1) !important;
-}
-
-/* ============================================
-    CHOREOGRAPHED ENTRANCE & SCROLL REVEALS
-    ============================================ */
-
-/* 1. Architectural Clip Reveal (Masked vertical rise) */
+/* Scroll Reveal (Lightweight) */
 .reveal-clip {
   overflow: hidden;
   display: block;
@@ -465,12 +149,9 @@ button:not(.no-spring):active,
 
 .reveal-clip-item {
   display: block;
-  transform: translateY(115%);
+  transform: translateY(105%);
   opacity: 0;
-  transition:
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .is-revealed .reveal-clip-item,
@@ -479,14 +160,10 @@ button:not(.no-spring):active,
   opacity: 1;
 }
 
-/* 2. Fade + Lift (Calibrated Elevation Entrance) */
 .reveal-fade-lift {
   opacity: 0;
-  transform: translateY(32px);
-  transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .is-revealed .reveal-fade-lift,
@@ -495,75 +172,29 @@ button:not(.no-spring):active,
   transform: translateY(0);
 }
 
-/* Stagger Delay Classes */
-.stagger-1 {
-  transition-delay: 80ms !important;
-}
-
-.stagger-2 {
-  transition-delay: 160ms !important;
-}
-
-.stagger-3 {
-  transition-delay: 240ms !important;
-}
-
-.stagger-4 {
-  transition-delay: 320ms !important;
-}
-
-.stagger-5 {
-  transition-delay: 400ms !important;
-}
-
-/* Micro-Haptic Click Feedback Shockwave */
-@keyframes tactileShockwave {
-  0% {
-    transform: translate(-50%, -50%) scale(0.2);
-    opacity: 0.9;
-    border-width: 2px;
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(2.4);
-    opacity: 0;
-    border-width: 0.5px;
-  }
-}
-
-.tactile-shockwave {
-  position: fixed;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  border: 2px solid rgba(223, 202, 159, 0.75);
-  background: radial-gradient(circle, rgba(223, 202, 159, 0.3) 0%, transparent 70%);
-  animation: tactileShockwave 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
-
   .reveal-clip-item,
   .reveal-fade-lift,
   .btn-primary,
-  .btn-secondary,
-  .btn-spring,
-  button {
+  .btn-secondary {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
-    animation: none !important;
   }
 }
 
-
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
 
 /* Container */
 .container-custom {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1160px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
@@ -584,18 +215,18 @@ button:not(.no-spring):active,
   }
 }
 
-/* Custom Minimalist Scrollbar */
+/* Minimalist Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #030305;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 3px;
 }
 

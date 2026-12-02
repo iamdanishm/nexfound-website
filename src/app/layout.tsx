@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./(site)/globals.css";
 import { Toaster } from "react-hot-toast";
 import BackgroundCanvas from "./_components/background-canvas";
-import ClickFeedback from "./_components/click-feedback";
 import ServiceWorkerRegister from "./_components/sw-register";
 
 // Text constants for metadata
 const METADATA_TEXTS = {
-  TITLE_DEFAULT: "Nexfound | Turn Your Product Idea Into a Focused MVP",
+  TITLE_DEFAULT: "Nexfound | Custom Apps & Software for Non-Technical Founders",
   TITLE_TEMPLATE: "%s | Nexfound",
   DESCRIPTION:
-    "Nexfound helps founders and small businesses turn a clear product idea into a focused, usable MVP—starting with the web or mobile platform that proves it fastest.",
+    "Turn your idea into a real app and own everything from Day 1. Projects start from ₹45,000, paid in milestones.",
   KEYWORDS: [
     "Nexfound",
     "nexfound",
@@ -32,9 +30,9 @@ const METADATA_TEXTS = {
   CATEGORY: "Technology Services",
   METADATA_BASE_URL: "https://nexfound.in",
   ALTERNATES_CANONICAL: "https://nexfound.in",
-  OG_TITLE: "Nexfound | Turn Your Product Idea Into a Focused MVP",
+  OG_TITLE: "Nexfound | Custom Apps & Software for Non-Technical Founders",
   OG_DESCRIPTION:
-    "Nexfound helps founders and small businesses turn a clear product idea into a focused, usable MVP—starting with the web or mobile platform that proves it fastest.",
+    "Turn your idea into a real app and own everything from Day 1. Projects start from ₹45,000, paid in milestones.",
   OG_TYPE: "website",
   OG_LOCALE: "en_US",
   OG_COUNTRY_NAME: "India",
@@ -43,14 +41,14 @@ const METADATA_TEXTS = {
     {
       url: "/og-image.jpg",
       width: 1200,
-      height: 633,
-      alt: "Nexfound - Turn Your Product Idea Into a Focused MVP",
+      height: 630,
+      alt: "Nexfound - Custom Apps & Software for Non-Technical Founders",
     },
   ],
   TWITTER_CARD: "summary_large_image",
-  TWITTER_TITLE: "Nexfound | Turn Your Product Idea Into a Focused MVP",
+  TWITTER_TITLE: "Nexfound | Custom Apps & Software for Non-Technical Founders",
   TWITTER_DESCRIPTION:
-    "Nexfound helps founders and small businesses turn a clear product idea into a focused, usable MVP—starting with the web or mobile platform that proves it fastest.",
+    "Turn your idea into a real app and own everything from Day 1. Projects start from ₹45,000, paid in milestones.",
   ICONS: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -58,23 +56,6 @@ const METADATA_TEXTS = {
   },
   REFERRER: "origin-when-cross-origin",
 } as const;
-
-const clashDisplay = localFont({
-  src: [
-    {
-      path: "../../public/fonts/clash-display-600.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/clash-display-700.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-clash",
-  display: "swap",
-});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -137,7 +118,7 @@ const jsonLd = {
       "url": "https://nexfound.in",
       "name": "Nexfound",
       "description":
-        "Nexfound helps founders and small businesses turn a clear product idea into a focused, usable MVP.",
+        "Nexfound builds custom apps and software for non-technical founders and startups, starting from ₹45,000, paid in milestones with Day-1 code and account ownership.",
       "publisher": {
         "@id": "https://nexfound.in/#organization",
       },
@@ -147,7 +128,7 @@ const jsonLd = {
       "@type": ["Organization", "ProfessionalService"],
       "@id": "https://nexfound.in/#organization",
       "name": "Nexfound",
-      "alternateName": ["Nexfound MVP Studio", "Nexfound Technologies"],
+      "alternateName": ["Nexfound Studio", "Nexfound Technologies"],
       "url": "https://nexfound.in",
       "logo": {
         "@type": "ImageObject",
@@ -157,9 +138,9 @@ const jsonLd = {
       },
       "image": "https://nexfound.in/og-image.jpg",
       "description":
-        "Nexfound helps founders and businesses turn raw concepts into live, payment-ready web and mobile MVPs in 30 days—with production sprints starting from ₹1,49,000 (and Design Sprints from ₹49,000).",
+        "Nexfound builds custom apps and software for non-technical founders and startups, starting from ₹45,000, paid in milestones with Day-1 code and account ownership.",
       "email": "hello@nexfound.in",
-      "priceRange": "₹49,000 - ₹3,49,000",
+      "priceRange": "₹45,000 - ₹3,35,000+",
       "currenciesAccepted": "INR",
       "paymentAccepted": "UPI, Credit Card, Bank Transfer, Stripe",
       "address": {
@@ -167,24 +148,24 @@ const jsonLd = {
         "addressCountry": "IN",
       },
       "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Worldwide",
+        "@type": "Country",
+        "name": "India",
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "MVP Development Services",
+        "name": "Custom Apps & Software Services",
         "itemListElement": [
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "30-Day MVP Sprint",
+              "name": "Focused Business Tool",
               "description":
-                "Turn your product idea into a live, payment-ready web or mobile app in 30 days with direct payments and 100% code ownership.",
+                "Single-workflow web tools, booking portals, and internal dashboards built in your own accounts from Day 1.",
             },
             "priceSpecification": {
               "@type": "PriceSpecification",
-              "price": "149000",
+              "price": "45000",
               "priceCurrency": "INR",
             },
           },
@@ -192,18 +173,42 @@ const jsonLd = {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Custom Web & Mobile Development",
+              "name": "Customer Web App / Subscription",
               "description":
-                "Full-stack Next.js web applications, Flutter & React Native mobile applications.",
+                "Custom web applications with user accounts, dashboards, and recurring or one-time payments.",
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "75000",
+              "priceCurrency": "INR",
             },
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Codebase Rescue & Refactoring",
+              "name": "Mobile App (iOS & Android)",
               "description":
-                "Audit, refactor, and stabilize stalled contractor codebases.",
+                "Native iOS and Android mobile apps built for Apple App Store and Google Play Store.",
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "95000",
+              "priceCurrency": "INR",
+            },
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Multi-Role Platform / Marketplace",
+              "description":
+                "Two-sided marketplaces and multi-role platforms scoped by screen count and integrations.",
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "125000",
+              "priceCurrency": "INR",
             },
           },
         ],
@@ -218,10 +223,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${clashDisplay.variable} ${plusJakarta.variable}`}
-    >
+    <html lang="en" className={plusJakarta.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -230,10 +232,8 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="m-0 p-0 relative min-h-screen bg-[#060608] text-[#F1F5F9] font-sans antialiased overflow-x-hidden selection:bg-[#DFCA9F]/20 selection:text-white">
-        {/* Precision Architectural Studio Canvas */}
+      <body className="m-0 p-0 relative min-h-screen bg-[#000000] text-[#F5F5F7] font-sans antialiased overflow-x-hidden selection:bg-white/20 selection:text-white">
         <BackgroundCanvas />
-        <ClickFeedback />
 
         <ServiceWorkerRegister />
         <Toaster
@@ -242,17 +242,14 @@ export default function RootLayout({
             success: {
               duration: 5000,
               style: {
-                background:
-                  "rgba(10, 10, 16, 0.95)",
-                color: "#FFFFFF",
+                background: "rgba(10, 10, 12, 0.96)",
+                color: "#F5F5F7",
                 padding: "16px 22px",
                 borderRadius: "14px",
                 fontSize: "14px",
                 fontWeight: "600",
-                backdropFilter: "blur(16px)",
-                border: "1px solid rgba(255, 255, 255, 0.15)",
-                boxShadow:
-                  "0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(99, 102, 241, 0.2)",
+                border: "1px solid rgba(255, 255, 255, 0.14)",
+                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 255, 255, 0.08)",
               },
               iconTheme: {
                 primary: "#10B981",
