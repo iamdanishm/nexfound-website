@@ -10,7 +10,7 @@ import ContactFooter from "../_components/contact-footer";
 export const metadata = {
   title: "Turn Your Product Idea Into a Focused MVP | Nexfound",
   description:
-    "We architect, design, and deploy production-grade Web & Mobile MVPs for ambitious founders in 30 days. Transparent sprints from ₹1,49,000* (Design Sprints from ₹49,000). 100% direct Git and IP handover.",
+    "We architect, design, and ship production-grade Web & Mobile MVPs for ambitious founders in 30 days. Fixed sprints from ₹1,49,000 (Design Sprints from ₹49,000). 100% direct code and IP ownership.",
 };
 
 export default function Home() {
@@ -22,19 +22,19 @@ export default function Home() {
         {/* 1. Above-The-Fold Studio Hero */}
         <Hero />
 
-        {/* 2. Verified Production Proof: Shipped Software (DalalFree & EV Dock) */}
+        {/* 2. Production Work & Day-30 Handover Anatomy */}
         <Showcase />
 
-        {/* 3. The 30-Day Sprint Roadmap: Days 1–7 -> Days 8–22 -> Days 23–30 */}
+        {/* 3. The 30-Day Sprint Roadmap: Week 1 -> Weeks 2–3 -> Week 4 */}
         <Process />
 
-        {/* 4. Transparent Sprint Pricing: Design (₹49k), MVP (₹1.49L*), Scale (₹3.49L) */}
+        {/* 4. Transparent Sprint Pricing: Design (₹49k), MVP (₹1.49L), Scale (₹3.49L) */}
         <SprintPricing />
 
         {/* 5. Why Nexfound: Velocity, Predictability, Autonomy */}
         <Comparison />
 
-        {/* 6. Client Endorsements & Founder Proof */}
+        {/* 6. Scope Teardowns & Sprint Guarantees */}
         <Testimonials />
       </main>
 

@@ -1,34 +1,31 @@
 # Nexfound
 
-> Nexfound builds focused, payment-ready web and mobile MVPs in 30 days starting from ₹50,000.
+> Nexfound builds focused, payment-ready web and mobile MVPs in 30 days, with Design Sprints from ₹49,000 and Production MVP Sprints from ₹1,49,000.
 
-Nexfound ([nexfound.in](https://nexfound.in)) is an elite product development studio founded by Danish ([@iam_danishm](https://x.com/iam_danishm)). We help non-technical founders, early-stage startups, and small businesses turn raw concepts and notes into live, validated, revenue-ready MVPs.
+Nexfound ([nexfound.in](https://nexfound.in)) is a focused product engineering studio. We help founders and small businesses turn raw concepts into live, payment-ready web and mobile MVPs in 30 days—with 100% direct code and cloud ownership.
 
 ## Key Principles
-- **One Platform First**: We prioritize whether a Web-First (Next.js) or Mobile-First (Flutter / React Native) approach validates customer demand quickest, avoiding costly multi-platform premature optimization.
-- **Ruthless Scope Discipline**: We eliminate non-essential bloat, focusing strictly on the core transaction flow that converts users and captures revenue.
-- **100% Code Ownership**: Clients receive complete repository ownership, infrastructure access, environment secrets, and clean documentation upon delivery. Zero platform lock-in.
-- **Fixed Timeline & Predictable Pricing**: Strict 30-day turnaround, starting from ₹50,000 INR ($600 USD) with no hidden agency retainer traps.
+- **One Platform First**: We prioritize whether a Web-First (Next.js) or Mobile-First (Flutter / React Native) approach validates customer demand quickest, avoiding costly premature multi-platform builds.
+- **Strict Scope Discipline**: We eliminate non-essential bloat, focusing strictly on the core transaction flow that converts users and captures revenue.
+- **100% Code Ownership**: Clients receive complete GitHub repository ownership, infrastructure access, environment secrets, and clean documentation upon delivery. Zero platform lock-in.
+- **Fixed Timeline & Predictable Pricing**: Design Sprints from ₹49,000 (7–10 days), 30-Day MVP Sprints from ₹1,49,000, and Scale & Ecosystem Sprints from ₹3,49,000 (45 days).
 
 ## Core Services
-- [30-Day MVP Sprint](https://nexfound.in/#the-30-day-fix): Full-stack MVP development, responsive UI, database schema, user authentication, direct payments integration, transactional emails, analytics, and admin dashboard.
-- [Custom Web & Mobile Development](https://nexfound.in/#what-you-get): High-performance Next.js web applications, Flutter cross-platform mobile apps for iOS and Android.
-- [Codebase Rescue](https://nexfound.in/#the-trap): Rapid technical audit, refactoring, security hardening, and stabilization for stalled, buggy, or abandoned contractor projects.
-- [Founder Technical Partnership](https://nexfound.in/#the-launch): Post-launch feature iteration, architecture advisory, and technical scaling support.
+- [30-Day MVP Sprint](https://nexfound.in/#process): Full-stack MVP development, responsive UI, database schema, user authentication, direct payments integration, transactional emails, and admin workflows.
+- [Custom Web & Mobile Development](https://nexfound.in/#pricing): High-performance Next.js web applications, Flutter cross-platform mobile apps for iOS and Android.
+- [Codebase Rescue](https://nexfound.in/#contact): Rapid technical audit, refactoring, security hardening, and stabilization for stalled or incomplete contractor projects.
+- [Why Nexfound](https://nexfound.in/#approach): Fixed sprint pricing, 30-day delivery, and full source-code handover.
 
-## Case Studies
-- [DalalFree](https://nexfound.in/#proof): Zero-brokerage commercial real estate marketplace with map search, OTP authentication, and automated landlord lead routing. Launched in 24 days.
-- [EV Dock](https://nexfound.in/#proof): Real-time EV charging station discovery and slot reservation platform with interactive mapping, station availability, and instant UPI checkout. Launched in 28 days.
+## Production Work
+- [DalalFree](https://nexfound.in/#work): Zero-brokerage real estate marketplace with verified owner listings, direct buyer-to-seller messaging, fast property search, and checkout workflows.
 
 ## Technology Stack
-- **Frontend**: Next.js, React, TypeScript, Tailwind CSS, Framer Motion
+- **Frontend**: Next.js, React, TypeScript, Tailwind CSS
 - **Mobile**: Flutter, React Native
 - **Backend & Database**: Node.js, PostgreSQL, Supabase, Firebase, Redis
 - **Payments & Billing**: Razorpay, Stripe, Cashfree, UPI
 - **Deployment & Cloud**: Vercel, AWS, Cloudflare
 
-## Key Links & Documentation
-- [Official Website](https://nexfound.in): Nexfound home page and MVP model
-- [Founder on X / Twitter](https://x.com/iam_danishm): Danish (@iam_danishm)
-- [GitHub Organization](https://github.com/iamdanishm): Open source and code repositories
-- [Direct Contact & Inquiries](mailto:hello@nexfound.in): Email Danish directly to discuss your product idea
+## Key Links
+- [Official Website](https://nexfound.in): Nexfound home page and 30-day sprint model
+- [Direct Contact & Inquiries](mailto:hello@nexfound.in): Email the Nexfound engineering team directly to discuss your product idea

@@ -12,7 +12,7 @@ const TEXTS = {
     { href: "#work", label: "Work" },
     { href: "#process", label: "30-Day Sprint" },
     { href: "#pricing", label: "Sprint Pricing" },
-    { href: "#approach", label: "Reality Check" },
+    { href: "#approach", label: "Why Nexfound" },
   ],
   CTA_BUTTON: "Start Sprint",
   ALT_TEXT: "Nexfound Monogram",
@@ -58,6 +58,14 @@ export default function Header() {
   }, [isMobileMenuOpen]);
 
 
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
 
   // Smooth scroll handler
   const smoothScrollTo = useCallback((target: string) => {
@@ -119,7 +127,6 @@ export default function Header() {
             transition={{ duration: 0.2 }}
             className="fixed inset-0 bg-black/80 backdrop-blur-xl z-40 md:hidden pointer-events-auto"
             onClick={() => setIsMobileMenuOpen(false)}
-            onTouchMove={(e) => e.preventDefault()}
           />
         )}
       </AnimatePresence>

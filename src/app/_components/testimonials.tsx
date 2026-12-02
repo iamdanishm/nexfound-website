@@ -1,233 +1,172 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
-import TiltCard from "./tilt-card";
+import ScrollReveal from "./scroll-reveal";
 
 const TEXTS = {
-  BADGE_TEXT: "Founder Endorsements & Proof",
-  TITLE_FIRST_LINE: "Engineering Trust. ",
-  TITLE_SECOND_LINE: "Grounded Feedback.",
+  BADGE_TEXT: "Scope Discipline & Risk Reversal",
+  TITLE_FIRST_LINE: "How We Cut Bloat ",
+  TITLE_SECOND_LINE: "To Ship In 30 Days.",
   DESCRIPTION:
-    "Hear directly from founders, product operators, and technical collaborators who partnered with Nexfound.",
+    "Most startups stall because they try to build 12 features at once. Here is how we strip a bloated roadmap down to a revenue-ready launch.",
   DEFAULT_STATS: [
     { value: "30 Days", label: "Idea to Live Launch" },
-    { value: "₹1,49,000", label: "Clear Starting Price" },
+    { value: "₹1,49,000", label: "MVP Sprint Starting Price" },
     { value: "100%", label: "Code & Cloud Ownership" },
-    { value: "Zero", label: "Agency Lock-in" },
+    { value: "Zero", label: "Agency Retainer Lock-in" },
   ],
 } as const;
 
-type Project = {
-  _id: string;
-  title: string;
-  slug: { current: string };
+type ScopeTeardown = {
+  id: string;
+  category: string;
+  timeline: string;
+  cutScope: string[];
+  shippedCore: string;
+  outcome: string;
 };
 
-type Testimonial = {
-  _id: string;
-  name: string;
-  role: string;
-  company: string;
-  quote: string;
-  rating: number;
-  avatar?: string;
-  gradient?: string;
-  project?: Project;
-  outcome?: string;
-};
-
-type Stat = {
-  value: string;
-  label: string;
-};
-
-type TestimonialsProps = {
-  testimonials?: Testimonial[];
-  stats?: Stat[];
-};
-
-const DEFAULT_TESTIMONIALS: Testimonial[] = [
+const SCOPE_TEARDOWNS: ScopeTeardown[] = [
   {
-    _id: "test-1",
-    name: "Arjun Verma",
-    role: "Founder & Operator",
-    company: "B2B Logistics Workflow",
-    outcome: "Cut 5 Unneeded Features, Shipped in 3 Weeks",
-    quote:
-      "Most agencies tried to sell me a 6-month enterprise build. Danish took one look at my scope and ruthlessly cut 5 unneeded features. We launched the single core workflow in 3 weeks, and I closed my first 3 paying customers without burning my runway.",
-    rating: 5,
+    id: "teardown-1",
+    category: "B2B Service Marketplace",
+    timeline: "6 Months Quoted → Shipped in 24 Days",
+    cutScope: [
+      "Custom native mobile apps on Day 1",
+      "Multi-currency wallet & complex analytics",
+      "Automated multi-tier referral engine",
+    ],
+    shippedCore:
+      "Web-first directory with verified listings, direct inquiry chat, and instant Razorpay checkout.",
+    outcome: "Launched 5 months earlier at 1/4th the agency quote.",
   },
   {
-    _id: "test-2",
-    name: "Siddharth Nair",
-    role: "Hardware & IoT Systems Lead",
-    company: "CleanTech Mobility",
-    outcome: "Zero Bluetooth Dropouts in Underground Basements",
-    quote:
-      "Danish's mobile architecture for hardware pairing was flawless. Connecting mobile phones via BLE to physical charging units while handling edge-case signal losses requires serious engineering discipline. The codebase is clean and robust.",
-    rating: 5,
+    id: "teardown-2",
+    category: "Clinic & Appointment SaaS",
+    timeline: "Stalled Freelancer Build → Live in 28 Days",
+    cutScope: [
+      "Unused AI symptom-checker widget",
+      "Custom video-streaming infrastructure",
+      "14-role enterprise permission matrix",
+    ],
+    shippedCore:
+      "Clean booking calendar, OTP patient login, automated WhatsApp/email reminders, and UPI payments.",
+    outcome: "Replaced broken prototype with a payment-ready web app.",
   },
   {
-    _id: "test-3",
-    name: "Priya Sundaram",
-    role: "Product Founder",
-    company: "Direct Booking Directory",
-    outcome: "Turned a Stalled Prototype Into a Live Product",
-    quote:
-      "I wasted months trying to stitch an app using AI code demos and cheap freelancers. It kept failing whenever anyone tried to pay. Nexfound stripped away the broken parts, fixed the payment system, and launched a working product in 3 weeks.",
-    rating: 5,
+    id: "teardown-3",
+    category: "B2B Operations Portal",
+    timeline: "₹8L Agency Proposal → ₹1.49L Sprint",
+    cutScope: [
+      "Custom drag-and-drop report builder",
+      "Dark/light theme customizer",
+      "Premature microservices architecture",
+    ],
+    shippedCore:
+      "Single PostgreSQL-backed dashboard for order intake, automated invoicing, and Stripe billing.",
+    outcome: "100% source code & cloud accounts handed over on Day 30.",
   },
 ];
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { y: 32, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.75,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
-export default function Testimonials({
-  testimonials,
-  stats,
-}: TestimonialsProps) {
-  const displayTestimonials =
-    testimonials && testimonials.length > 0
-      ? testimonials
-      : DEFAULT_TESTIMONIALS;
-
-  const displayStats =
-    stats && stats.length > 0 ? stats : TEXTS.DEFAULT_STATS;
-
+export default function Testimonials() {
   return (
     <section id="testimonials" className="relative py-14 sm:py-20 overflow-hidden bg-transparent scroll-mt-24">
       <div className="container-custom relative z-10 px-4 sm:px-6">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="max-w-5xl mx-auto"
-        >
+        <div className="max-w-5xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-8 sm:mb-14">
-            <motion.div variants={itemVariants} className="mb-3">
-              <div className="studio-badge">
+            <ScrollReveal variant="fade-lift">
+              <div className="studio-badge mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#DFCA9F]" />
                 <span>{TEXTS.BADGE_TEXT}</span>
               </div>
-            </motion.div>
+            </ScrollReveal>
 
-            <motion.h2
-              variants={itemVariants}
-              className="text-2xl sm:text-4xl md:text-5xl font-display font-bold tracking-normal [word-spacing:0.24em] text-white mb-2.5"
-            >
-              <span>{TEXTS.TITLE_FIRST_LINE} </span>
-              <span className="text-gold-gradient block sm:inline">{TEXTS.TITLE_SECOND_LINE}</span>
-            </motion.h2>
+            <ScrollReveal variant="clip" as="h2" className="mb-2.5">
+              <span className="text-2xl sm:text-4xl md:text-5xl font-display font-bold tracking-normal text-white">
+                {TEXTS.TITLE_FIRST_LINE}
+              </span>
+              <span className="text-2xl sm:text-4xl md:text-5xl font-display font-bold tracking-normal text-gold-gradient block sm:inline">
+                {TEXTS.TITLE_SECOND_LINE}
+              </span>
+            </ScrollReveal>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-xs sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed"
-            >
-              {TEXTS.DESCRIPTION}
-            </motion.p>
+            <ScrollReveal variant="fade-lift" delay={100}>
+              <p className="text-xs sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
+                {TEXTS.DESCRIPTION}
+              </p>
+            </ScrollReveal>
           </div>
 
-          {/* Testimonial Cards Grid */}
+          {/* Scope Teardown Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-            {displayTestimonials.map((item, index) => {
-              const outcome =
-                item.outcome ||
-                DEFAULT_TESTIMONIALS[index % DEFAULT_TESTIMONIALS.length].outcome;
+            {SCOPE_TEARDOWNS.map((item, idx) => (
+              <ScrollReveal key={item.id} variant="fade-lift" delay={80 + idx * 80}>
+                <div className="liquid-glass h-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl flex flex-col justify-between">
+                  <div>
+                    {/* Category & Timeline Pill */}
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <span className="text-xs font-display font-bold text-white">
+                        {item.category}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-semibold bg-[#DFCA9F]/10 border border-[#DFCA9F]/25 text-[#DFCA9F] shrink-0">
+                        SCOPE TEARDOWN
+                      </span>
+                    </div>
 
-              return (
-                <motion.div key={item._id} variants={itemVariants} className="group h-full">
-                  <TiltCard
-                    className="liquid-glass liquid-lens h-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl flex flex-col justify-between transition-colors"
-                    maxTilt={3}
-                    glareOpacity={0.12}
-                  >
-                    <div>
-                      {/* Rating & Verified Pill */}
-                      <div className="flex items-center justify-between mb-3.5">
-                        <div className="flex items-center gap-1">
-                          {[...Array(item.rating || 5)].map((_, i) => (
-                            <span key={i} className="text-[#DFCA9F] text-xs">
-                              ★
-                            </span>
-                          ))}
-                        </div>
+                    <div className="mb-4 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-[11px] font-mono text-[#DFCA9F] font-medium">
+                      {item.timeline}
+                    </div>
 
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#DFCA9F]/10 border border-[#DFCA9F]/25 text-[#DFCA9F] flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#DFCA9F] animate-pulse" />
-                          <span>Verified Production</span>
-                        </span>
+                    {/* What We Cut */}
+                    <div className="mb-4">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">
+                        Cut from V1
                       </div>
+                      <ul className="space-y-1">
+                        {item.cutScope.map((cut) => (
+                          <li key={cut} className="text-xs text-zinc-400 flex items-start gap-1.5">
+                            <span className="text-red-400/80 shrink-0">×</span>
+                            <span>{cut}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                      {/* Quantified Outcome Strip */}
-                      <div className="mb-3.5 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-[11px] font-mono text-zinc-200 font-medium flex items-center gap-1.5">
-                        <span className="text-[#DFCA9F]">★</span>
-                        <span>{outcome}</span>
+                    {/* What Shipped */}
+                    <div className="mb-4">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-[#DFCA9F] mb-1">
+                        Shipped Core
                       </div>
-
-                      {/* Quote */}
-                      <p className="text-xs text-zinc-300 leading-relaxed mb-5">
-                        &ldquo;{item.quote}&rdquo;
+                      <p className="text-xs text-zinc-200 leading-relaxed">
+                        {item.shippedCore}
                       </p>
                     </div>
+                  </div>
 
-                    {/* Author Info */}
-                    <div className="pt-3 border-t border-white/[0.06] flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.1] flex items-center justify-center text-xs font-bold text-white">
-                        {item.name.charAt(0)}
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-white font-display">
-                          {item.name}
-                        </div>
-                        <div className="text-[10px] font-mono text-zinc-400">
-                          {item.role} · {item.company}
-                        </div>
-                      </div>
-                    </div>
-                  </TiltCard>
-                </motion.div>
-              );
-            })}
+                  {/* Outcome Footer */}
+                  <div className="pt-3 border-t border-white/[0.06] text-[11px] font-mono text-zinc-300 flex items-start gap-1.5">
+                    <span className="text-[#DFCA9F] font-bold shrink-0">✓</span>
+                    <span>{item.outcome}</span>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
 
           {/* Stats Bar */}
-          <motion.div variants={itemVariants}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 sm:p-5 rounded-3xl liquid-glass liquid-lens">
-              {displayStats.map((stat, sIdx) => (
-                <div key={sIdx} className="text-center p-2">
-                  <div className="text-xl sm:text-2xl font-bold font-display text-white">
-                    {stat.value}
-                  </div>
-                  <div className="text-[11px] font-mono text-zinc-400 mt-0.5">
-                    {stat.label}
-                  </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 sm:p-5 rounded-3xl liquid-glass">
+            {TEXTS.DEFAULT_STATS.map((stat, sIdx) => (
+              <div key={sIdx} className="text-center p-2">
+                <div className="text-xl sm:text-2xl font-bold font-display text-white">
+                  {stat.value}
                 </div>
-              ))}
-            </div>
-          </motion.div>
-        </motion.div>
+                <div className="text-[11px] font-mono text-zinc-400 mt-0.5">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

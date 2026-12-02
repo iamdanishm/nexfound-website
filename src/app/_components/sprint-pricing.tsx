@@ -25,12 +25,12 @@ const TIERS: Record<SprintTierKey, SprintTierData> = {
     name: "Design Sprint",
     duration: "7–10 Days",
     price: "₹49,000",
-    slashedPrice: "₹75,000",
-    discount: "35% OFF",
+    slashedPrice: "Architecture & UI",
+    discount: "FIXED FEE",
     summary: "Clickable Figma prototype & architecture spec to validate customer willingness-to-pay before code.",
     features: [
       "Clickable interactive prototype",
-      "Database schema & API architecture",
+      "Database schema & API blueprint",
       "Fixed-price scope for full build",
       "100% credited toward MVP build",
     ],
@@ -42,14 +42,14 @@ const TIERS: Record<SprintTierKey, SprintTierData> = {
     badge: "RECOMMENDED",
     isPopular: true,
     duration: "30-Day Sprint",
-    price: "₹1,49,000*",
-    slashedPrice: "₹2,25,000",
-    discount: "SAVE ₹76k",
+    price: "₹1,49,000",
+    slashedPrice: "Single-Workflow MVP",
+    discount: "MOST POPULAR",
     summary: "Our flagship production build. Live Web or Mobile application on your domain, taking real customer payments.",
     features: [
       "1 Core revenue workflow (Web / Mobile)",
       "Live Stripe or Razorpay payment rails",
-      "PostgreSQL DB with Auth & Row-Level Security",
+      "Secure user auth & PostgreSQL database",
       "100% Direct GitHub repo & IP transfer",
     ],
     ctaText: "Start 30-Day Sprint",
@@ -59,13 +59,13 @@ const TIERS: Record<SprintTierKey, SprintTierData> = {
     name: "Scale & Ecosystem",
     duration: "45-Day Sprint",
     price: "₹3,49,000",
-    slashedPrice: "₹4,50,000",
-    discount: "22% OFF",
-    summary: "For startups requiring synchronized Web + Mobile apps with custom AI pipelines or hardware links.",
+    slashedPrice: "Multi-Platform Build",
+    discount: "FULL STACK",
+    summary: "For startups requiring synchronized Web + Mobile apps with custom AI workflows or real-time sync.",
     features: [
       "Synchronized Web + iOS & Android apps",
-      "Custom AI / LLM pipeline or WebSockets",
-      "Multi-role RBAC & founder admin panel",
+      "Custom AI / real-time data workflows",
+      "Multi-role access & admin dashboard",
       "60-Day launch support & priority SLA",
     ],
     ctaText: "Book Scale Sprint",
@@ -88,10 +88,9 @@ export default function SprintPricing() {
       const pos = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: pos, behavior: "smooth" });
 
-      const ideaInput = document.querySelector<HTMLTextAreaElement>("textarea[name='idea']");
-      if (ideaInput && !ideaInput.value) {
-        ideaInput.value = `Interested in ${tierName}. Here is what I am planning to build: `;
-      }
+      window.dispatchEvent(
+        new CustomEvent("nexfound:select-tier", { detail: tierName })
+      );
     }
   };
 
@@ -117,11 +116,11 @@ export default function SprintPricing() {
             </ScrollReveal>
 
             <ScrollReveal variant="clip" as="h2" className="mb-2.5">
-              <span className="text-2xl sm:text-4xl font-display font-bold tracking-normal [word-spacing:0.24em] text-white">
+              <span className="text-2xl sm:text-4xl font-display font-bold tracking-normal text-white">
                 Pick your sprint.{" "}
               </span>
-              <span className="text-2xl sm:text-4xl font-display font-bold tracking-normal [word-spacing:0.24em] text-gold-gradient block sm:inline">
-                Launch on Day 30.
+              <span className="text-2xl sm:text-4xl font-display font-bold tracking-normal text-gold-gradient block sm:inline">
+                Ship on a fixed timeline.
               </span>
             </ScrollReveal>
 
@@ -184,7 +183,7 @@ export default function SprintPricing() {
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 mt-1 text-xs font-mono text-zinc-500">
-                          <span className="line-through">{tier.slashedPrice}</span>
+                          <span>{tier.slashedPrice}</span>
                           <span>·</span>
                           <span>Fixed sprint fee</span>
                         </div>
@@ -223,7 +222,11 @@ export default function SprintPricing() {
                         <span>→</span>
                       </button>
                       <div className="text-center mt-2 text-[10px] font-mono text-zinc-500">
-                        {isFlagship ? "14-Day Warranty Included" : "Direct Git Handover"}
+                        {key === "tier2"
+                          ? "14-Day Bug-Fix Warranty Included"
+                          : key === "tier3"
+                            ? "60-Day Launch Support Included"
+                            : "Credited 100% Toward MVP"}
                       </div>
                     </div>
                   </div>
@@ -231,6 +234,10 @@ export default function SprintPricing() {
               );
             })}
           </div>
+
+          <p className="text-center text-[11px] font-mono text-zinc-500 mt-6">
+            Fixed sprint fees cover locked single-workflow scope. Excludes third-party hosting/API costs and applicable taxes.
+          </p>
         </div>
       </div>
     </section>

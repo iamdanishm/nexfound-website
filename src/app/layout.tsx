@@ -51,8 +51,6 @@ const METADATA_TEXTS = {
   TWITTER_TITLE: "Nexfound | Turn Your Product Idea Into a Focused MVP",
   TWITTER_DESCRIPTION:
     "Nexfound helps founders and small businesses turn a clear product idea into a focused, usable MVP—starting with the web or mobile platform that proves it fastest.",
-  TWITTER_CREATOR: "@iam_danishm",
-  TWITTER_SITE: "@iam_danishm",
   ICONS: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -121,8 +119,6 @@ export const metadata: Metadata = {
     title: METADATA_TEXTS.TWITTER_TITLE,
     description: METADATA_TEXTS.TWITTER_DESCRIPTION,
     images: ["/og-image.jpg"],
-    creator: METADATA_TEXTS.TWITTER_CREATOR,
-    site: METADATA_TEXTS.TWITTER_SITE,
   },
   robots: {
     index: true,
@@ -163,23 +159,8 @@ const jsonLd = {
       "description":
         "Nexfound helps founders and businesses turn raw concepts into live, payment-ready web and mobile MVPs in 30 days—with production sprints starting from ₹1,49,000 (and Design Sprints from ₹49,000).",
       "email": "hello@nexfound.in",
-      "founder": {
-        "@type": "Person",
-        "@id": "https://nexfound.in/#founder",
-        "name": "Danish",
-        "jobTitle": "Founder & Technical Lead",
-        "url": "https://x.com/iam_danishm",
-        "sameAs": [
-          "https://x.com/iam_danishm",
-          "https://github.com/iamdanishm",
-        ],
-      },
-      "sameAs": [
-        "https://x.com/iam_danishm",
-        "https://github.com/iamdanishm",
-      ],
-      "priceRange": "₹49,000 - ₹3,90,000",
-      "currenciesAccepted": "INR, USD",
+      "priceRange": "₹49,000 - ₹3,49,000",
+      "currenciesAccepted": "INR",
       "paymentAccepted": "UPI, Credit Card, Bank Transfer, Stripe",
       "address": {
         "@type": "PostalAddress",
@@ -203,7 +184,7 @@ const jsonLd = {
             },
             "priceSpecification": {
               "@type": "PriceSpecification",
-              "price": "50000",
+              "price": "149000",
               "priceCurrency": "INR",
             },
           },

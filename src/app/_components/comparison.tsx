@@ -49,10 +49,10 @@ export default function Comparison() {
             </ScrollReveal>
 
             <ScrollReveal variant="clip" as="h2" className="mb-4">
-              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal [word-spacing:0.24em] text-white">
+              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal text-white">
                 Built for speed.{" "}
               </span>
-              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal [word-spacing:0.24em] text-gold-gradient block sm:inline">
+              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal text-gold-gradient block sm:inline">
                 Engineered for ownership.
               </span>
             </ScrollReveal>
@@ -93,7 +93,7 @@ export default function Comparison() {
 
                   <div className="pt-5 mt-6 border-t border-white/[0.06] flex items-center gap-2 text-xs font-mono text-zinc-300">
                     <span className="text-[#DFCA9F] font-bold">✓</span>
-                    <span>Guaranteed in every sprint</span>
+                    <span>Included in every sprint</span>
                   </div>
                 </div>
               </ScrollReveal>

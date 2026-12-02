@@ -1,11 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import ScrollReveal from "./scroll-reveal";
 export default function Process() {
-  const containerRef = useRef<HTMLDivElement>(null);
 
   const steps = [
     {
@@ -26,7 +22,7 @@ export default function Process() {
       number: "03",
       period: "WEEK 4",
       title: "Launch & IP Handover",
-      desc: "We deploy to your custom domain, test real live transactions, and transfer 100% of the GitHub repo and accounts to you.",
+      desc: "We deploy to your custom domain, test live transactions, and transfer 100% of the GitHub repo and accounts to you.",
       tag: "Day 30 Live",
     },
   ];
@@ -37,24 +33,10 @@ export default function Process() {
     e.currentTarget.style.setProperty("--mouse-y", `${e.nativeEvent.offsetY}px`);
   };
 
-  useGSAP(
-    () => {
-      // Subtle pulse on the timeline connecting beam
-      gsap.to(".process-laser-pulse", {
-        x: "100%",
-        duration: 3.5,
-        repeat: -1,
-        ease: "power1.inOut",
-      });
-    },
-    { scope: containerRef }
-  );
-
   return (
     <section
       id="process"
-      ref={containerRef}
-      className="relative py-20 sm:py-28 overflow-hidden bg-transparent scroll-mt-24"
+      className="relative py-16 sm:py-24 overflow-hidden bg-transparent scroll-mt-24"
     >
       {/* Background Subtle Ambient Glow (Soft diffused) */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[350px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(223,202,159,0.025)_0%,transparent_70%)] pointer-events-none -z-10" />
@@ -73,10 +55,10 @@ export default function Process() {
             </ScrollReveal>
 
             <ScrollReveal variant="clip" as="h2" className="mb-4">
-              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal [word-spacing:0.24em] text-white">
+              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal text-white">
                 From concept to live paying users in{" "}
               </span>
-              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal [word-spacing:0.24em] text-gold-gradient block sm:inline">
+              <span className="text-3xl sm:text-5xl font-display font-bold tracking-normal text-gold-gradient block sm:inline">
                 30 days.
               </span>
             </ScrollReveal>
@@ -131,7 +113,7 @@ export default function Process() {
                       <span className="text-[11px] font-mono text-[#DFCA9F] flex items-center gap-1.5">
                         <span>✓</span> {step.tag}
                       </span>
-                      <span className="text-xs text-zinc-600 font-mono">100% On-Time</span>
+                      <span className="text-xs text-zinc-500 font-mono">Fixed Milestone</span>
                     </div>
                   </div>
                 </ScrollReveal>

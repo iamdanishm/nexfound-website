@@ -45,7 +45,9 @@
   --font-serif: var(--font-clash), sans-serif;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -117,13 +119,11 @@ body {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(
-    380px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    rgba(223, 202, 159, 0.3),
-    transparent 50%
-  );
-  -webkit-mask: 
-    linear-gradient(#fff 0 0) content-box, 
+  background: radial-gradient(380px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      rgba(223, 202, 159, 0.3),
+      transparent 50%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -158,17 +158,20 @@ body {
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* VisionOS / Liqui Design Liquid Glass */
+/* VisionOS / Liqui Design Liquid Glass (GPU-friendly for mobile WebViews) */
 .liquid-glass {
-  background: rgba(10, 11, 18, 0.75);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  background: rgba(10, 11, 18, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 
+  box-shadow:
     0 4px 6px -1px rgba(0, 0, 0, 0.2),
-    0 24px 56px -12px rgba(0, 0, 0, 0.85),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.5);
+    0 20px 44px -12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+header .liquid-glass {
+  background: rgba(10, 11, 18, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* Refractive Lens Edge (Simulates curved glass refraction) */
@@ -184,14 +187,12 @@ body {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.4) 25%,
-    rgba(223, 202, 159, 0.6) 50%,
-    rgba(255, 255, 255, 0.4) 75%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 25%,
+      rgba(223, 202, 159, 0.6) 50%,
+      rgba(255, 255, 255, 0.4) 75%,
+      transparent 100%);
   pointer-events: none;
   z-index: 10;
 }
@@ -234,14 +235,12 @@ body {
   inset: -1px;
   border-radius: inherit;
   padding: 1.25px;
-  background: conic-gradient(
-    from var(--beam-angle, 0deg),
-    transparent 0deg,
-    rgba(223, 202, 159, 0.85) 60deg,
-    rgba(255, 255, 255, 0.95) 90deg,
-    rgba(223, 202, 159, 0.85) 120deg,
-    transparent 180deg
-  );
+  background: conic-gradient(from var(--beam-angle, 0deg),
+      transparent 0deg,
+      rgba(223, 202, 159, 0.85) 60deg,
+      rgba(255, 255, 255, 0.95) 90deg,
+      rgba(223, 202, 159, 0.85) 120deg,
+      transparent 180deg);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -290,24 +289,23 @@ body {
   0% {
     background-position: 120% 0;
   }
+
   100% {
     background-position: -120% 0;
   }
 }
 
 .text-gold-shimmer {
-  background: linear-gradient(
-    95deg,
-    #C5A86E 0%,
-    #D8BE8E 20%,
-    #C5A86E 35%,
-    #FFF8E1 46%,
-    #FFFFFF 50%,
-    #FFF8E1 54%,
-    #C5A86E 65%,
-    #D8BE8E 80%,
-    #C5A86E 100%
-  );
+  background: linear-gradient(95deg,
+      #C5A86E 0%,
+      #D8BE8E 20%,
+      #C5A86E 35%,
+      #FFF8E1 46%,
+      #FFFFFF 50%,
+      #FFF8E1 54%,
+      #C5A86E 65%,
+      #D8BE8E 80%,
+      #C5A86E 100%);
   background-size: 260% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -317,17 +315,17 @@ body {
   filter: drop-shadow(0 2px 14px rgba(223, 202, 159, 0.4));
 }
 
-/* Editorial Headline & Display Typography (Generous Word Spacing) */
+/* Editorial Headline & Display Typography */
 .font-display {
   font-family: var(--font-display);
-  word-spacing: 0.28em;
+  word-spacing: 0.06em;
   letter-spacing: 0.005em;
 }
 
 h1.font-display,
 h2.font-display,
 h3.font-display {
-  word-spacing: 0.28em;
+  word-spacing: 0.06em;
   letter-spacing: 0.005em;
 }
 
@@ -335,7 +333,7 @@ h3.font-display {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.005em;
-  word-spacing: 0.28em;
+  word-spacing: 0.06em;
   line-height: 1.06;
 }
 
@@ -367,7 +365,7 @@ h3.font-display {
   background: linear-gradient(135deg, #F5ECDA 0%, #DFCA9F 50%, #CBB58A 100%);
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: 0 10px 25px -5px rgba(223, 202, 159, 0.35), 0 0 15px rgba(223, 202, 159, 0.2);
-  transition: 
+  transition:
     transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.2s ease,
@@ -410,7 +408,7 @@ h3.font-display {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(223, 202, 159, 0.15);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  transition: 
+  transition:
     transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.2s ease,
@@ -439,7 +437,7 @@ h3.font-display {
 .btn-spring,
 button:not(.no-spring),
 .tab-spring {
-  transition: 
+  transition:
     transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.25s ease,
     border-color 0.2s ease,
@@ -469,7 +467,7 @@ button:not(.no-spring):active,
   display: block;
   transform: translateY(115%);
   opacity: 0;
-  transition: 
+  transition:
     transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
@@ -485,7 +483,7 @@ button:not(.no-spring):active,
 .reveal-fade-lift {
   opacity: 0;
   transform: translateY(32px);
-  transition: 
+  transition:
     opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
@@ -498,11 +496,25 @@ button:not(.no-spring):active,
 }
 
 /* Stagger Delay Classes */
-.stagger-1 { transition-delay: 80ms !important; }
-.stagger-2 { transition-delay: 160ms !important; }
-.stagger-3 { transition-delay: 240ms !important; }
-.stagger-4 { transition-delay: 320ms !important; }
-.stagger-5 { transition-delay: 400ms !important; }
+.stagger-1 {
+  transition-delay: 80ms !important;
+}
+
+.stagger-2 {
+  transition-delay: 160ms !important;
+}
+
+.stagger-3 {
+  transition-delay: 240ms !important;
+}
+
+.stagger-4 {
+  transition-delay: 320ms !important;
+}
+
+.stagger-5 {
+  transition-delay: 400ms !important;
+}
 
 /* Micro-Haptic Click Feedback Shockwave */
 @keyframes tactileShockwave {
@@ -511,6 +523,7 @@ button:not(.no-spring):active,
     opacity: 0.9;
     border-width: 2px;
   }
+
   100% {
     transform: translate(-50%, -50%) scale(2.4);
     opacity: 0;
@@ -531,6 +544,7 @@ button:not(.no-spring):active,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .reveal-clip-item,
   .reveal-fade-lift,
   .btn-primary,
@@ -588,6 +602,3 @@ button:not(.no-spring):active,
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
 }
-
-
-

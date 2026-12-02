@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import ScrollReveal from "./scroll-reveal";
 
@@ -29,6 +29,20 @@ export default function CTA({
   const [name, setName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  useEffect(() => {
+    const handleSelectTier = (e: Event) => {
+      const tierName = (e as CustomEvent<string>).detail;
+      if (!tierName) return;
+      setIdea((prev) =>
+        prev.trim()
+          ? prev
+          : `Interested in ${tierName}. Here is what I am planning to build: `
+      );
+    };
+    window.addEventListener("nexfound:select-tier", handleSelectTier);
+    return () => window.removeEventListener("nexfound:select-tier", handleSelectTier);
+  }, []);
+
   // Mouse spotlight coordinates handler
   const handleSpotlight = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -40,6 +54,17 @@ export default function CTA({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const trimmedContact = contact.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact);
+    const digitsOnly = trimmedContact.replace(/\D/g, "");
+    const isPhone = digitsOnly.length >= 10 && digitsOnly.length <= 15;
+
+    if (!isEmail && !isPhone) {
+      toast.error("Please enter a valid email address or 10-digit WhatsApp number.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     const formattedMessage = `
@@ -69,19 +94,19 @@ ${idea}
       setContact("");
       setName("");
       toast.success(
-        "Idea received! Danish will review your scope and reply within 24 hours.",
+        "Idea received! Our engineering team will review your scope and reply within 24 hours.",
         { duration: 6000 }
       );
     } catch (error) {
       console.error("Submission error:", error);
-      toast.error("Failed to send message. Please message on WhatsApp directly!");
+      toast.error("Failed to send message. Please message us on WhatsApp directly!");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const whatsappMessage = encodeURIComponent(
-    "Hi Danish! I saw Nexfound and have a product idea I want to launch in 30 days. Let's discuss."
+    "Hi Nexfound team! I have a product idea I want to launch in 30 days. Let's discuss."
   );
 
   return (
@@ -103,23 +128,23 @@ ${idea}
                 </ScrollReveal>
 
                 <ScrollReveal variant="clip" as="h2" className="mb-4">
-                  <span className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-normal [word-spacing:0.24em] text-white leading-tight">
+                  <span className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-normal text-white leading-tight">
                     Ready to launch your product{" "}
                   </span>
-                  <span className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-normal [word-spacing:0.24em] text-gold-gradient block">
+                  <span className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-normal text-gold-gradient block">
                     in 30 days?
                   </span>
                 </ScrollReveal>
 
                 <ScrollReveal variant="fade-lift" delay={120}>
                   <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                    Drop your raw concept below or chat directly with Danish on WhatsApp.
-                    We review your scope, identify your single core revenue flow, and reply within 24 hours.
+                    Drop your raw concept below or chat directly with our engineering team on WhatsApp.
+                    We review your scope, isolate your single core revenue flow, and reply within 24 hours.
                   </p>
                 </ScrollReveal>
               </div>
 
-              {/* Direct WhatsApp Action Box with Tactile Spring */}
+              {/* Direct WhatsApp Action Box */}
               <ScrollReveal variant="fade-lift" delay={180}>
                 <div
                   onMouseMove={handleSpotlight}
@@ -127,7 +152,7 @@ ${idea}
                 >
                   <div className="flex items-center gap-2 text-xs font-mono text-[#DFCA9F] font-semibold uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-[#DFCA9F] animate-pulse" />
-                    <span>Direct Founder Access</span>
+                    <span>Direct Studio Access</span>
                   </div>
                   <a
                     href={`https://wa.me/919321456661?text=${whatsappMessage}`}
@@ -135,7 +160,7 @@ ${idea}
                     rel="noopener noreferrer"
                     className="w-full py-3.5 px-3 sm:px-5 rounded-xl bg-gradient-to-r from-[#F5ECDA] via-[#DFCA9F] to-[#CBB58A] text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#DFCA9F]/20 hover:opacity-95 transition-opacity cursor-pointer font-mono kinetic-btn text-center"
                   >
-                    <span>Chat with Danish on WhatsApp</span>
+                    <span>Chat on WhatsApp</span>
                     <span>→</span>
                   </a>
                   <div className="text-[11px] text-zinc-400 text-center font-mono">
@@ -149,11 +174,11 @@ ${idea}
                 <div className="space-y-2.5 text-xs text-zinc-300 pt-1">
                   <div className="flex items-center gap-2.5">
                     <span className="text-[#DFCA9F] font-bold">✓</span>
-                    <span>100% transparent scope audit &amp; ruthless bloat removal</span>
+                    <span>100% transparent scope audit &amp; bloat removal</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <span className="text-[#DFCA9F] font-bold">✓</span>
-                    <span>Fixed sprint fees: Design from ₹49k · Production MVP from ₹1.49L*</span>
+                    <span>Fixed sprint fees: Design from ₹49k · Production MVP from ₹1.49L</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <span className="text-[#DFCA9F] font-bold">✓</span>
@@ -172,7 +197,7 @@ ${idea}
                 >
                   <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-5">
                     <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                      60-Second Founder Brief
+                      60-Second Project Brief
                     </span>
                     <span className="text-[11px] font-mono text-[#DFCA9F] bg-[#DFCA9F]/10 px-2.5 py-0.5 rounded border border-[#DFCA9F]/20">
                       Takes 60 Seconds
@@ -189,7 +214,7 @@ ${idea}
                         name="idea"
                         required
                         rows={3}
-                        placeholder="e.g. A marketplace connecting verified commercial EV chargers with logistics fleets, with live Razorpay automated settlement..."
+                        placeholder="e.g. A B2B appointment & invoice portal for clinics with automated Razorpay/Stripe payments..."
                         value={idea}
                         onChange={(e) => setIdea(e.target.value)}
                         className="w-full px-4 py-3 rounded-xl bg-[#06060A] border border-white/[0.1] text-white placeholder:text-zinc-600 text-sm focus:outline-none focus:border-[#DFCA9F]/50 transition-colors resize-none font-sans"
@@ -261,7 +286,7 @@ ${idea}
                     </button>
 
                     <div className="pt-2 text-center text-[11px] text-zinc-500 font-mono">
-                      Direct founder review. We reply within 24 hours with an honest scope and architecture plan.
+                      Direct engineering review. We reply within 24 hours with an honest scope and architecture plan.
                     </div>
                   </form>
                 </div>
