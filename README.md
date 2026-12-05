@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexfound Website
 
-## Getting Started
+This repository powers [nexfound.in](https://nexfound.in), the website for Nexfound, a product engineering studio that builds custom web apps, mobile apps, and internal tools for non-technical founders.
 
-First, run the development server:
+Visitors can use the scope estimator to get a budget range, a timeline, and a suggested first-release scope. The site also explains Nexfound’s milestone-based build process and lets founders submit a project brief or request a tailored plan. Both forms send enquiries through Resend.
+
+## Run locally
+
+Use Node.js 22 and npm. Clone the repository and install the dependencies from the lockfile.
+
+```bash
+git clone https://github.com/iamdanishm/nexfound-website.git
+cd nexfound-website
+npm ci
+```
+
+Create a `.env.local` file in the repository root.
+
+```dotenv
+RESEND_API_KEY=your_resend_api_key
+CONTACT_EMAIL=you@example.com
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Server-side Resend credential. The contact route initializes the client when loaded. Use a key authorized to send from the verified `send.nexfound.in` domain to test email delivery. |
+| `CONTACT_EMAIL` | Enquiry inbox. Defaults to `hello@nexfound.in`. Set this to a test inbox for local form submissions. |
+| `NEXT_PUBLIC_SITE_URL` | Optional base URL for the sitemap and the sitemap link in `robots.txt`. Defaults to `https://nexfound.in`. |
+
+Start the development server and open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to make changes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site uses Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS 4.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What it controls |
+| --- | --- |
+| [`src/app/(site)/page.tsx`](src/app/%28site%29/page.tsx) | Homepage layout and section order. |
+| [`src/app/_components/`](src/app/_components/) | Homepage sections, including the scope estimator, pricing, and project brief form. |
+| [`src/lib/scope-pricing.ts`](src/lib/scope-pricing.ts) | Estimator rules for budget ranges, timelines, and suggested first-release features. |
+| [`src/app/api/contact/`](src/app/api/contact/) | `POST /api/contact`, Resend delivery, and the email template. |
+| [`src/app/(site)/globals.css`](src/app/%28site%29/globals.css) | Global styles. |
+| [`src/app/layout.tsx`](src/app/layout.tsx) | Root layout, font, and site metadata. |
 
-## Learn More
+## Check and preview
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `npm start` after a successful build to serve the production build locally.
