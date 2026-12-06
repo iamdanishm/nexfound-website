@@ -149,6 +149,9 @@ export default function Footer({ footer }: FooterProps) {
             <Link href="/privacy" className="hover:text-[#F5F5F7] transition-colors">
               Privacy Policy
             </Link>
+            <Link href="/terms" className="hover:text-[#F5F5F7] transition-colors">
+              Terms &amp; Conditions
+            </Link>
             <a
               href="https://wa.me/919321456661"
               target="_blank"

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nexfound.in";
+  const pageBaseUrl = baseUrl.replace(/\/$/, "");
   return [
     {
       url: baseUrl,
@@ -10,7 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl.replace(/\/$/, "")}/privacy`,
+      url: `${pageBaseUrl}/privacy`,
+    },
+    {
+      url: `${pageBaseUrl}/terms`,
     },
   ];
 }
