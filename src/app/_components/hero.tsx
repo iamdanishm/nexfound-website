@@ -1,15 +1,4 @@
-"use client";
-
 export default function Hero() {
-  const scrollToSection = (selector: string) => {
-    const el = document.querySelector(selector);
-    if (el) {
-      const offset = 85;
-      const pos = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: pos, behavior: "smooth" });
-    }
-  };
-
   return (
     <section
       id="home"
@@ -46,22 +35,20 @@ export default function Hero() {
 
         {/* Primary & Secondary CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10 w-full max-w-lg mx-auto">
-          <button
-            type="button"
-            onClick={() => scrollToSection("#estimator")}
+          <a
+            href="#estimator"
             className="w-full sm:w-auto btn-primary py-3.5 px-7 text-sm whitespace-nowrap"
           >
             <span>Estimate Your Scope &amp; Cost</span>
             <span>→</span>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection("#process")}
+          <a
+            href="#process"
             className="w-full sm:w-auto btn-secondary py-3.5 px-7 text-sm whitespace-nowrap"
           >
             <span>How Milestone Protection Works</span>
-          </button>
+          </a>
         </div>
 
         {/* Compact Apple-Style Key Protections Strip */}
