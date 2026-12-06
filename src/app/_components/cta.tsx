@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import ScrollReveal from "./scroll-reveal";
@@ -283,6 +284,13 @@ ${idea}
                       />
                     </div>
                   </div>
+
+                  <p className="text-xs leading-relaxed text-[#A1A1A6]">
+                    We use your details to respond to your project enquiry.{" "}
+                    <Link href="/privacy" className="underline underline-offset-4 hover:text-white">
+                      Privacy Policy
+                    </Link>
+                  </p>
 
                   <button
                     type="submit"
