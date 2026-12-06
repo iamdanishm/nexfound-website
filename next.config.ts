@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   experimental: {
+    inlineCss: true,
     taint: true,
   },
   // Bundle optimization

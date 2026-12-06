@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import nexfoundMark from "../../../public/nexfound-mark.webp";
 
 const TEXTS = {
   DESCRIPTION_DEFAULT:
@@ -79,11 +80,12 @@ export default function Footer({ footer }: FooterProps) {
             <Link href="/" className="flex items-center gap-2.5">
               <div className="w-10 h-10 flex items-center justify-center">
                 <Image
-                  src="/logo-transparent.png"
+                  src={nexfoundMark}
                   alt="Nexfound."
                   width={40}
                   height={40}
                   className="w-full h-full object-contain"
+                  unoptimized
                 />
               </div>
               <span className="font-display font-semibold text-xl sm:text-2xl tracking-tight text-[#F5F5F7]">

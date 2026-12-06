@@ -55,15 +55,6 @@ const COMPLEXITY_ANCHORS: ComplexityAnchor[] = [
 ];
 
 export default function SprintPricing() {
-  const scrollToTarget = (selector: string) => {
-    const el = document.querySelector(selector);
-    if (el) {
-      const offset = 85;
-      const pos = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: pos, behavior: "smooth" });
-    }
-  };
-
   return (
     <section
       id="pricing"
@@ -135,20 +126,18 @@ export default function SprintPricing() {
 
           {/* Single Action Bar */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => scrollToTarget("#estimator")}
+            <a
+              href="#estimator"
               className="btn-primary py-3 px-7 text-xs sm:text-sm"
             >
               Calculate Your Exact Range →
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToTarget("#contact")}
+            </a>
+            <a
+              href="#contact"
               className="btn-secondary py-3 px-7 text-xs sm:text-sm"
             >
               Request Custom Quote
-            </button>
+            </a>
           </div>
 
           <p className="text-center text-xs text-[#86868B] mt-5">
