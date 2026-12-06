@@ -145,7 +145,10 @@ export default function Footer({ footer }: FooterProps) {
             {TEXTS.COPYRIGHT_TEXT.replace("{year}", currentYear.toString())}
           </div>
 
-          <div className="flex items-center gap-6 text-[#A1A1A6]">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[#A1A1A6]">
+            <Link href="/privacy" className="hover:text-[#F5F5F7] transition-colors">
+              Privacy Policy
+            </Link>
             <a
               href="https://wa.me/919321456661"
               target="_blank"
