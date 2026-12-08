@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import nexfoundMark from "../../../public/nexfound-mark.webp";
@@ -19,27 +19,41 @@ const TEXTS = {
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const currentY = window.scrollY;
-          setIsScrolled((prev) => {
-            if (!prev && currentY > 50) return true;
-            if (prev && currentY < 20) return false;
-            return prev;
-          });
-          ticking = false;
-        });
-        ticking = true;
+    let lastY = Math.max(0, window.scrollY);
+    let frame = 0;
+    setIsScrolled(lastY > 50);
+
+    const updateHeader = () => {
+      frame = 0;
+      const root = document.documentElement;
+      // Ignore elastic scrolling beyond either end of the page.
+      const currentY = Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+      setIsScrolled((prev) => currentY > (prev ? 20 : 50));
+
+      if (currentY <= 80) {
+        setIsHidden(false);
+      } else if (Math.abs(currentY - lastY) >= 8) {
+        setIsHidden(currentY > lastY);
+      } else {
+        return;
       }
+      lastY = currentY;
+    };
+
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updateHeader);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -57,6 +71,7 @@ export default function Header() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
+        menuButton.current?.focus({ preventScroll: true });
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -71,7 +86,8 @@ export default function Header() {
     if (!element) return;
     const navOffset = 90;
     const offsetPosition = element.getBoundingClientRect().top + window.scrollY - navOffset;
-    window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: offsetPosition, behavior: reduceMotion ? "instant" : "smooth" });
   }, []);
 
   const handleNavClick = useCallback(
@@ -114,7 +130,11 @@ export default function Header() {
         />
       )}
 
-      <header className="fixed top-0 inset-x-0 z-50 py-3 sm:py-4 pointer-events-none w-full">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 py-3 sm:py-4 pointer-events-none w-full transition-transform duration-200 motion-reduce:transition-none has-[:focus-visible]:translate-y-0 ${
+          isHidden && !isMobileMenuOpen ? "-translate-y-[calc(100%+2rem)]" : "translate-y-0"
+        }`}
+      >
         <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pointer-events-auto">
           <div
             className={`flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl transition-shadow duration-300 liquid-glass w-full ${
@@ -170,11 +190,13 @@ export default function Header() {
 
             {/* Mobile Menu Button */}
             <button
+              ref={menuButton}
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-white"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
+              aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined}
             >
               <div className="w-5 h-4 relative flex flex-col justify-between">
                 <span
@@ -198,7 +220,7 @@ export default function Header() {
 
           {/* Mobile Navigation Dropdown */}
           {isMobileMenuOpen && (
-            <div className="mt-2.5 md:hidden bg-[#0A0A0C] p-4 rounded-2xl shadow-2xl w-full border border-white/12">
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="mt-2.5 md:hidden bg-[#0A0A0C] p-4 rounded-2xl shadow-2xl w-full border border-white/12">
               <div className="flex flex-col gap-1">
                 {TEXTS.NAV_LINKS.map((link) => (
                   <a
@@ -222,7 +244,7 @@ export default function Header() {
                   </a>
                 </div>
               </div>
-            </div>
+            </nav>
           )}
         </div>
       </header>
