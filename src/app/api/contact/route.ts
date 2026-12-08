@@ -1,83 +1,67 @@
-import { Resend } from 'resend'
-import { type NextRequest, NextResponse } from 'next/server'
-import { promises as fs } from 'fs'
-import path from 'path'
+import { Resend } from "resend";
+import { NextResponse } from "next/server";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { parseContact } from "@/lib/enquiry-contact";
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-export async function POST(request: NextRequest) {
+function isSingleLine(value: unknown, limit: number): value is string {
+  return typeof value === "string" && value.length <= limit && !!value.trim() && !/[\r\n]/.test(value);
+}
+
+function escapeHtml(text: string) {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "Invalid enquiry." }, { status: 400 });
+  }
+
+  const { name, message, company } = body;
+  if (!isSingleLine(name, 120) || typeof message !== "string" || !message.trim() ||
+      message.length > 9000 || (company !== undefined && company !== "" && !isSingleLine(company, 200))) {
+    return NextResponse.json({ error: "Check your name and project details." }, { status: 400 });
+  }
+
+  // Previously loaded forms send an email field and encode phone contacts in the address.
+  const legacy = body.contactMethod === undefined && body.contact === undefined;
+  const oldPhone = legacy && typeof body.email === "string" && /^phone-(\d{10,15})@nexfound\.in$/.exec(body.email);
+  const contact = parseContact(legacy ? (oldPhone ? oldPhone[1] : body.email) : body.contact);
+  if (!contact || (!legacy && contact.method !== body.contactMethod)) {
+    return NextResponse.json({ error: "Enter a valid contact address or number." }, { status: 400 });
+  }
+
   try {
-    const body = await request.json()
-    const { name, email, company, message } = body
-
-    // Validate required fields
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Name, email, and message are required' },
-        { status: 400 }
-      )
-    }
-
-    const contactEmail = process.env.CONTACT_EMAIL || 'hello@nexfound.in'
-
-    // Send email
-    console.log('Contact form submission:', { name, email, company, message })
-    console.log('Sending to:', contactEmail)
-    console.log('Using API key:', process.env.RESEND_API_KEY?.substring(0, 10) + '...')
-
-    // Read and process email template
-    const templatePath = path.join(process.cwd(), 'src/app/api/contact/email-template.html')
-    let htmlTemplate = await fs.readFile(templatePath, 'utf-8')
-
-    // Replace placeholders
-    const timestamp = new Date().toLocaleString('en-US', {
-      timeZone: 'Asia/Kolkata',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    })
-
-    htmlTemplate = htmlTemplate
-      .replace(/\{\{name\}\}/g, name)
-      .replace(/\{\{email\}\}/g, email)
-      .replace(/\{\{message\}\}/g, message.replace(/\n/g, '<br>'))
-      .replace(/\{\{timestamp\}\}/g, timestamp)
-
-    // Handle optional company field
-    if (company) {
-      htmlTemplate = htmlTemplate
-        .replace(/\{\{#company\}\}/g, '')
-        .replace(/\{\{\/company\}\}/g, '')
-        .replace(/\{\{company\}\}/g, company)
-    } else {
-      // Remove the company section if no company provided
-      const companyRegex = /\{\{#company\}\}[\s\S]*?\{\{\/company\}\}/g
-      htmlTemplate = htmlTemplate.replace(companyRegex, '')
-    }
+    const template = await readFile(path.join(process.cwd(), "src/app/api/contact/email-template.html"), "utf8");
+    const isEmail = contact.method === "email";
+    const fields: Record<string, string> = {
+      name: name.trim(),
+      message: message.trim(),
+      company: company?.trim() || "",
+      contactLabel: isEmail ? "Email" : "WhatsApp",
+      contactValue: contact.value,
+      contactLink: isEmail ? "mailto:" + encodeURIComponent(contact.value) : "https://wa.me/" + contact.value.slice(1),
+      replyAction: isEmail ? "Reply by email" : "Reply on WhatsApp",
+      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+    };
+    const html = template
+      .replace(/{{#company}}([\s\S]*?){{\/company}}/, (_, section) => fields.company ? section : "")
+      .replace(/{{(\w+)}}/g, (_, key: string) => escapeHtml(fields[key]));
 
     const { data, error } = await resend.emails.send({
-      from: 'Nexfound Contact Form <hello@send.nexfound.in>', // Use verified custom domain
-      to: [contactEmail],
-      replyTo: email, // User's email for easy reply
-      subject: `New Contact Form Submission from ${name}`,
-      html: htmlTemplate,
-    })
-
-
-    if (error) {
-      console.error('Resend error:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
-    }
-
-    return NextResponse.json({ success: true, id: data?.id })
-  } catch (error) {
-    console.error('Contact form error:', error)
-    return NextResponse.json(
-      { error: 'Failed to send email' },
-      { status: 500 }
-    )
+      from: "Nexfound Contact Form <hello@send.nexfound.in>",
+      to: [process.env.CONTACT_EMAIL || "hello@nexfound.in"],
+      ...(isEmail && { replyTo: contact.value }),
+      subject: `New project enquiry from ${fields.name}`,
+      html,
+    });
+    if (error) throw new Error("Email delivery failed");
+    return NextResponse.json({ success: true, id: data?.id });
+  } catch {
+    return NextResponse.json({ error: "Could not send your enquiry." }, { status: 500 });
   }
 }

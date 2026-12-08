@@ -80,8 +80,8 @@
                 </div>
 
                 <div class="field">
-                  <div class="field-label">📧 Email</div>
-                  <div class="field-value"><a href="mailto:{{email}}" class="email-link">{{email}}</a></div>
+                  <div class="field-label">{{contactLabel}}</div>
+                  <div class="field-value"><a href="{{contactLink}}" class="email-link">{{contactValue}}</a></div>
                 </div>
 
                 {{#company}}
@@ -103,7 +103,7 @@
               <td class="footer">
                 <p><strong>Nexfound Contact Form</strong> | {{timestamp}}</p>
                 <div class="reply-tip">
-                  <p><strong>💡 Pro Tip:</strong> Reply directly to this email to respond to {{name}}</p>
+                  <p><a href="{{contactLink}}" class="email-link">{{replyAction}}</a></p>
                 </div>
               </td>
             </tr>

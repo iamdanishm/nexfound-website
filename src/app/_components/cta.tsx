@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useEstimate } from "./estimate-context";
+import { parseContact } from "@/lib/enquiry-contact";
 import toast from "react-hot-toast";
 import ScrollReveal from "./scroll-reveal";
 
@@ -17,50 +19,22 @@ export default function CTA({
   contactPhone = "+91 9321456661",
 }: CTAProps) {
   const [idea, setIdea] = useState("");
-  const [platform, setPlatform] = useState("Web App");
+  const [manualPlatform, setManualPlatform] = useState("Web App");
   const [contact, setContact] = useState("");
   const [name, setName] = useState("");
-  const [estimateSummary, setEstimateSummary] = useState<string>("");
+  const { softwareType, setSoftwareType, estimate } = useEstimate();
+  const inferredPlatform = softwareType === "mobile-app" ? "Mobile App"
+    : softwareType === "focused-tool" ? "Internal Business Tool" : "Web App";
+  const platform = softwareType ? inferredPlatform : manualPlatform;
+  const estimateSummary = estimate && `${estimate.complexityLabel} (${estimate.budgetLabel}, ${estimate.timelineLabel})`;
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    const handleEstimate = (e: Event) => {
-      const detail = (
-        e as CustomEvent<{
-          softwareType: string;
-          complexityLabel: string;
-          budgetLabel: string;
-          timelineLabel: string;
-        }>
-      ).detail;
-      if (!detail) return;
-
-      setEstimateSummary(
-        `${detail.complexityLabel} (${detail.budgetLabel}, ${detail.timelineLabel})`
-      );
-      if (detail.softwareType === "mobile-app") {
-        setPlatform("Mobile App");
-      } else if (detail.softwareType === "focused-tool") {
-        setPlatform("Internal Business Tool");
-      } else {
-        setPlatform("Web App");
-      }
-    };
-
-    window.addEventListener("nexfound:estimate-updated", handleEstimate);
-    return () => window.removeEventListener("nexfound:estimate-updated", handleEstimate);
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const trimmedContact = contact.trim();
-    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact);
-    const digitsOnly = trimmedContact.replace(/\D/g, "");
-    const isPhone = digitsOnly.length >= 10 && digitsOnly.length <= 15;
-
-    if (!isEmail && !isPhone) {
-      toast.error("Please enter a valid email address or 10-digit WhatsApp number.");
+    const replyContact = parseContact(contact);
+    if (!replyContact) {
+      toast.error("Please enter a valid email address or WhatsApp number with country code (10 digits for India).");
       return;
     }
 
@@ -69,7 +43,6 @@ export default function CTA({
     const formattedMessage = `
 [PROJECT TYPE]: ${platform}
 [ESTIMATOR SELECTION]: ${estimateSummary || "Not specified"}
-[CONTACT INFO]: ${trimmedContact}
 [PRODUCT IDEA]:
 ${idea}
     `.trim();
@@ -79,10 +52,9 @@ ${idea}
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name || "Founder",
-          email: trimmedContact.includes("@")
-            ? trimmedContact
-            : `phone-${digitsOnly}@nexfound.in`,
+          name: name.trim() || "Founder",
+          contactMethod: replyContact.method,
+          contact: replyContact.value,
           message: formattedMessage,
         }),
       });
@@ -207,6 +179,7 @@ ${idea}
                     <textarea
                       id="brief-idea"
                       name="idea"
+                      maxLength={8000}
                       required
                       rows={3}
                       placeholder="e.g. An online booking and invoice app for my clinic where patients can pick a slot and pay via UPI..."
@@ -231,7 +204,10 @@ ${idea}
                             type="button"
                             key={p}
                             aria-pressed={active}
-                            onClick={() => setPlatform(p)}
+                            onClick={() => {
+                              if (platform !== p) setSoftwareType(null);
+                              setManualPlatform(p);
+                            }}
                             className={`py-2.5 px-3 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
                               active
                                 ? "bg-white text-black border-white font-semibold"
@@ -256,6 +232,7 @@ ${idea}
                       <input
                         id="brief-name"
                         name="name"
+                        maxLength={120}
                         type="text"
                         autoComplete="name"
                         placeholder="Your name"
@@ -274,10 +251,11 @@ ${idea}
                       <input
                         id="brief-contact"
                         name="contact"
+                        maxLength={254}
                         type="text"
-                        autoComplete="email"
+                        autoComplete="off"
                         required
-                        placeholder="Phone or email"
+                        placeholder="Email or WhatsApp (+country code)"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#000000] border border-white/15 text-[#F5F5F7] placeholder:text-[#8E8E93] text-sm focus:outline-none focus:border-white/40 transition-colors"
