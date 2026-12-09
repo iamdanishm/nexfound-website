@@ -7,6 +7,8 @@ import Comparison from "../_components/comparison";
 import Testimonials from "../_components/testimonials";
 import ContactFooter from "../_components/contact-footer";
 
+import { EstimateProvider } from "../_components/estimate-context";
+
 export const metadata = {
   title: "Custom Apps & Software for Non-Technical Founders | Nexfound",
   description:
@@ -15,7 +17,7 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <>
+    <EstimateProvider>
       <Header />
 
       <main className="relative z-10 text-[#F5F5F7]">
@@ -28,6 +30,6 @@ export default function Home() {
       </main>
 
       <ContactFooter />
-    </>
+    </EstimateProvider>
   );
 }
