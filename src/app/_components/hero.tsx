@@ -30,7 +30,7 @@ export default function Hero() {
 
         {/* Subhead */}
         <p className="text-base sm:text-lg text-[#A1A1A6] max-w-2xl mx-auto leading-relaxed mb-8 font-normal">
-          Web apps, mobile apps, and internal business tools built directly in your own accounts. No full-time tech team needed, and no paying ₹5L+ upfront to an agency.
+          Web apps, mobile apps, and internal business tools built directly in your own accounts. Tell us what you need and we’ll agree on the scope, timeline, and price before coding starts.
         </p>
 
         {/* Primary & Secondary CTAs */}
@@ -39,7 +39,7 @@ export default function Hero() {
             href="#estimator"
             className="w-full sm:w-auto btn-primary py-3.5 px-7 text-sm whitespace-nowrap"
           >
-            <span>Estimate Your Scope &amp; Cost</span>
+            <span>Plan Your Project</span>
             <span>→</span>
           </a>
 
@@ -55,13 +55,13 @@ export default function Hero() {
         <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
           <div className="p-4 rounded-2xl bg-[#0A0A0C] border border-white/10">
             <div className="text-xs font-mono text-[#8E8E93] uppercase tracking-wider">
-              Fair Starting Floor
+              Project Pricing
             </div>
             <div className="text-base font-display font-semibold text-white mt-1">
-              From ₹45,000
+              Custom Quote
             </div>
             <div className="text-xs text-[#A1A1A6] mt-0.5">
-              Priced by what you need, never padded with extras.
+              Based on the features you need for launch.
             </div>
           </div>
 

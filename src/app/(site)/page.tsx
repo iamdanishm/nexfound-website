@@ -10,9 +10,9 @@ import ContactFooter from "../_components/contact-footer";
 import { EstimateProvider } from "../_components/estimate-context";
 
 export const metadata = {
-  title: "Custom Apps & Software for Non-Technical Founders | Nexfound",
+  title: "Custom Apps & Software for Non-Technical Founders",
   description:
-    "Turn your idea into a real app and own everything from Day 1. Projects start from ₹45,000, paid in clear milestones.",
+    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
 };
 
 export default function Home() {

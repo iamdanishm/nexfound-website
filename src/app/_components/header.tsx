@@ -7,9 +7,9 @@ import nexfoundMark from "../../../public/nexfound-mark.webp";
 
 const TEXTS = {
   NAV_LINKS: [
-    { href: "#estimator", label: "Estimate Scope" },
+    { href: "#estimator", label: "Plan Your Build" },
     { href: "#process", label: "How It Works" },
-    { href: "#pricing", label: "Pricing" },
+    { href: "#pricing", label: "How We Quote" },
     { href: "#approach", label: "Guarantees" },
   ],
   CTA_BUTTON: "Start Project",

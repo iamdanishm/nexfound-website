@@ -1,6 +1,6 @@
 # Nexfound
 
-> Nexfound builds custom apps and software for non-technical founders and startups, starting from ₹45,000, paid in milestones with Day-1 code and account ownership.
+> Nexfound builds custom apps and software for non-technical founders and startups, with project-specific quotes and milestone payments with Day-1 code and account ownership.
 
 Nexfound ([nexfound.in](https://nexfound.in)) is a focused product engineering studio helping non-technical founders turn raw ideas into working, payment-ready web and mobile apps without hiring a full-time team.
 
@@ -8,14 +8,14 @@ Nexfound ([nexfound.in](https://nexfound.in)) is a focused product engineering s
 - **Plain-English Scoping**: We strip out unnecessary features so version one launches faster and costs less.
 - **Day-1 Ownership**: All source code and hosting accounts are set up under the client's own name from the start. Zero agency lock-in.
 - **Milestone-Gated Payments**: Projects are paid in three clear stages (40% kickoff, 30% working preview, 30% final handover).
-- **Fair Scope-Based Pricing**: Focused single-workflow tools start from ₹45,000; customer apps and multi-role platforms are scoped transparently by complexity.
+- **Fair Scope-Based Pricing**: Quotes depend on workflows, platforms, and integrations.
 
 ## Core Services
-- [60-Second Scope & Cost Estimator](https://nexfound.in/#estimator): Instant budget range, timeline, and version-one scope plan.
+- [Scope Planner](https://nexfound.in/#estimator): Outline the features for your first release.
 - [Milestone-Protected Builds](https://nexfound.in/#process): Weekly working preview links and direct payment setup.
-- [Scope-Based Pricing](https://nexfound.in/#pricing): Custom apps and software starting from ₹45,000.
+- [Scope-Based Pricing](https://nexfound.in/#pricing): How Nexfound prepares a custom quote.
 - [Broken Build Rescue](https://nexfound.in/#contact): Stabilize and finish stalled contractor software.
 
 ## Key Links
-- [Official Website](https://nexfound.in): Nexfound home page and Scope Estimator
+- [Official Website](https://nexfound.in): Nexfound home page and Scope Planner
 - [Direct Contact](mailto:hello@nexfound.in): Email the Nexfound team directly to discuss your idea

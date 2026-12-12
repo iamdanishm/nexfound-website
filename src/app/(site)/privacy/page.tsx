@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p className="mt-3 text-sm text-[#A1A1A6]">
-        Last updated <time dateTime="2026-12-06">6 December 2026</time>
+        Last updated <time dateTime="2026-12-12">12 December 2026</time>
       </p>
 
       <div className="mt-8 space-y-8 leading-relaxed text-[#D1D1D6]">
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             to build, your budget, and your answers to scoping questions.
           </p>
           <p>
-            The website scope estimator calculates your estimate in your
+            The website scope planner prepares your outline in your
             browser. If you request a tailored plan or send a project brief,
             Nexfound receives the information included in your submission.
           </p>

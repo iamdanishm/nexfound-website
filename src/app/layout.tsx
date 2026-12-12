@@ -10,7 +10,7 @@ const METADATA_TEXTS = {
   TITLE_DEFAULT: "Nexfound | Custom Apps & Software for Non-Technical Founders",
   TITLE_TEMPLATE: "%s | Nexfound",
   DESCRIPTION:
-    "Turn your idea into a real app and own everything from Day 1. Projects start from ₹45,000, paid in milestones.",
+    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
   KEYWORDS: [
     "Nexfound",
     "nexfound",
@@ -32,7 +32,7 @@ const METADATA_TEXTS = {
   ALTERNATES_CANONICAL: "https://nexfound.in",
   OG_TITLE: "Nexfound | Custom Apps & Software for Non-Technical Founders",
   OG_DESCRIPTION:
-    "Turn your idea into a real app and own everything from Day 1. Projects start from ₹45,000, paid in milestones.",
+    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
   OG_TYPE: "website",
   OG_LOCALE: "en_US",
   OG_COUNTRY_NAME: "India",
@@ -48,7 +48,7 @@ const METADATA_TEXTS = {
   TWITTER_CARD: "summary_large_image",
   TWITTER_TITLE: "Nexfound | Custom Apps & Software for Non-Technical Founders",
   TWITTER_DESCRIPTION:
-    "Turn your idea into a real app and own everything from Day 1. Projects start from ₹45,000, paid in milestones.",
+    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
   ICONS: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -118,7 +118,7 @@ const jsonLd = {
       "url": "https://nexfound.in",
       "name": "Nexfound",
       "description":
-        "Nexfound builds custom apps and software for non-technical founders and startups, starting from ₹45,000, paid in milestones with Day-1 code and account ownership.",
+        "Nexfound builds custom apps and software for non-technical founders and startups, with project-specific quotes and milestone payments with Day-1 code and account ownership.",
       "publisher": {
         "@id": "https://nexfound.in/#organization",
       },
@@ -138,9 +138,8 @@ const jsonLd = {
       },
       "image": "https://nexfound.in/og-image.jpg",
       "description":
-        "Nexfound builds custom apps and software for non-technical founders and startups, starting from ₹45,000, paid in milestones with Day-1 code and account ownership.",
+        "Nexfound builds custom apps and software for non-technical founders and startups, with project-specific quotes and milestone payments with Day-1 code and account ownership.",
       "email": "hello@nexfound.in",
-      "priceRange": "₹45,000 - ₹3,35,000+",
       "currenciesAccepted": "INR",
       "paymentAccepted": "UPI, Credit Card, Bank Transfer, Stripe",
       "address": {
@@ -163,11 +162,6 @@ const jsonLd = {
               "description":
                 "Single-workflow web tools, booking portals, and internal dashboards built in your own accounts from Day 1.",
             },
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "price": "45000",
-              "priceCurrency": "INR",
-            },
           },
           {
             "@type": "Offer",
@@ -176,11 +170,6 @@ const jsonLd = {
               "name": "Customer Web App / Subscription",
               "description":
                 "Custom web applications with user accounts, dashboards, and recurring or one-time payments.",
-            },
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "price": "75000",
-              "priceCurrency": "INR",
             },
           },
           {
@@ -191,11 +180,6 @@ const jsonLd = {
               "description":
                 "Native iOS and Android mobile apps built for Apple App Store and Google Play Store.",
             },
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "price": "95000",
-              "priceCurrency": "INR",
-            },
           },
           {
             "@type": "Offer",
@@ -204,11 +188,6 @@ const jsonLd = {
               "name": "Multi-Role Platform / Marketplace",
               "description":
                 "Two-sided marketplaces and multi-role platforms scoped by screen count and integrations.",
-            },
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "price": "125000",
-              "priceCurrency": "INR",
             },
           },
         ],
