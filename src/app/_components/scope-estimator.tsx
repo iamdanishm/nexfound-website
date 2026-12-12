@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappUrl } from "../business";
 import Link from "next/link";
 import { useState } from "react";
 import { useEstimate } from "./estimate-context";
@@ -399,7 +400,7 @@ ${estimate.v1Skipped.map((item) => `- ${item}`).join("\n")}
             </button>
           )}
           <a
-            href={`https://wa.me/919321456661?text=${whatsappText}`}
+            href={`${whatsappUrl()}?text=${whatsappText}`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary flex-1 py-3 px-4 text-xs text-center"

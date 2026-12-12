@@ -4,6 +4,12 @@ export const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "https://nexfound.in",
 ).origin;
 
+export const organizationId = `${siteUrl}/#organization`;
+
+export function serviceId(slug: string) {
+  return `${siteUrl}/${slug}#service`;
+}
+
 export function pageMetadata(
   path: string,
   title: string,

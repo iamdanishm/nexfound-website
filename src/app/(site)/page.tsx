@@ -9,7 +9,9 @@ import ContactFooter from "../_components/contact-footer";
 
 import { EstimateProvider } from "../_components/estimate-context";
 
-import { pageMetadata, siteUrl } from "../seo";
+import { business } from "../business";
+import { services } from "../services";
+import { organizationId, pageMetadata, serviceId, siteUrl } from "../seo";
 
 const description =
   "Nexfound builds custom software, web and mobile apps, and internal tools for startups and businesses worldwide from Thane, Maharashtra, India.";
@@ -20,7 +22,6 @@ export const metadata = pageMetadata(
   description,
 );
 
-const organizationId = `${siteUrl}/#organization`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -28,17 +29,18 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "Nexfound",
+      name: business.name,
       inLanguage: "en",
       publisher: { "@id": organizationId },
     },
     {
       "@type": "Organization",
       "@id": organizationId,
-      name: "Nexfound",
+      name: business.name,
       url: siteUrl,
       logo: `${siteUrl}/apple-touch-icon.png`,
-      email: "hello@nexfound.in",
+      email: business.email,
+      telephone: business.phone.replace(/\s/g, ""),
       description,
       address: {
         "@type": "PostalAddress",
@@ -46,18 +48,19 @@ const jsonLd = {
         addressRegion: "Maharashtra",
         addressCountry: "IN",
       },
-      areaServed: "Worldwide",
+      areaServed: business.areaServed,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Software development services",
-        itemListElement: [
-          "Custom software development",
-          "Web application development",
-          "Mobile app development",
-          "Internal business tools",
-        ].map((name) => ({
+        itemListElement: services.map(({ slug, label }) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name },
+          itemOffered: {
+            "@type": "Service",
+            "@id": serviceId(slug),
+            name: label,
+            url: `${siteUrl}/${slug}`,
+            provider: { "@id": organizationId },
+          },
         })),
       },
     },
