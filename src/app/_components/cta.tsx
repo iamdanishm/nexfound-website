@@ -45,7 +45,7 @@ export default function CTA({
     setIsSubmitting(true);
 
     const formattedMessage = `
-[PROJECT TYPE]: ${platform}
+${service ? `[SERVICE PAGE]: ${service.label}\n` : ""}[PROJECT TYPE]: ${platform}
 [PROJECT OUTLINE]: ${estimateSummary || "Not specified"}
 [PRODUCT IDEA]:
 ${idea}
@@ -73,7 +73,7 @@ ${idea}
       setName("");
       toast.success(
         "Brief received! We will review your scope and reply within 24 hours.",
-        { duration: 6000 }
+        { duration: 6000, position: "bottom-right" }
       );
     } catch (error) {
       console.error("Submission error:", error);

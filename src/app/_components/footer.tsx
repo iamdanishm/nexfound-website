@@ -74,9 +74,9 @@ export default function Footer({ footer }: FooterProps) {
   return (
     <footer className="relative pt-12 pb-10 border-t border-white/10 bg-[#000000] overflow-hidden">
       <div className="container-custom relative z-10 px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
           {/* Brand Column */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="xl:col-span-2 space-y-4">
             <Link href="/" className="flex h-10 w-fit items-center">
               <Image
                 src="/nexfound-wordmark.svg"
@@ -94,13 +94,13 @@ export default function Footer({ footer }: FooterProps) {
           </div>
 
           {/* Navigation Links */}
-          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 break-words">
+          <div className="xl:col-span-7 grid grid-cols-2 md:grid-cols-[1fr_3fr_1.25fr] gap-6 break-words">
             {footerLinks.map((group) => (
-              <div key={group.category} className="space-y-3.5">
+              <div key={group.category} className={group.category === "Services" ? "col-span-2 md:col-span-1 order-last md:order-none space-y-3.5" : "space-y-3.5"}>
                 <h3 className="text-xs font-mono font-semibold tracking-wider text-[#F5F5F7] uppercase">
                   {group.category}
                 </h3>
-                <ul className="space-y-2.5">
+                <ul className={group.category === "Services" ? "grid grid-cols-2 gap-x-4 gap-y-2.5" : "space-y-2.5"}>
                   {group.links.map((link) => (
                     <li key={link.label}>
                       <a
@@ -119,7 +119,7 @@ export default function Footer({ footer }: FooterProps) {
           </div>
 
           {/* Quick Action Column */}
-          <div className="lg:col-span-3 space-y-3.5">
+          <div className="xl:col-span-3 space-y-3.5">
             <h3 className="text-xs font-mono font-semibold tracking-wider text-[#F5F5F7] uppercase">
               Plan Your First Release
             </h3>
