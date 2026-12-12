@@ -1,5 +1,7 @@
 "use client";
 
+import { services } from "../services";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
 import { useEstimate } from "./estimate-context";
@@ -19,7 +21,9 @@ export default function CTA({
   contactPhone = "+91 9321456661",
 }: CTAProps) {
   const [idea, setIdea] = useState("");
-  const [manualPlatform, setManualPlatform] = useState("Web App");
+  const pathname = usePathname();
+  const service = services.find(({ slug }) => pathname === `/${slug}`);
+  const [manualPlatform, setManualPlatform] = useState<string>(service?.platform ?? "Web App");
   const [contact, setContact] = useState("");
   const [name, setName] = useState("");
   const { softwareType, setSoftwareType, estimate } = useEstimate();

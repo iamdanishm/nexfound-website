@@ -1,5 +1,6 @@
 "use client";
 
+import { services } from "../services";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,17 +11,17 @@ const TEXTS = {
     {
       category: "Navigation",
       links: [
-        { label: "Plan Your Build", href: "#estimator" },
-        { label: "How It Works", href: "#process" },
-        { label: "How We Quote", href: "#pricing" },
-        { label: "Guarantees", href: "#approach" },
+        { label: "Plan Your Build", href: "/#estimator" },
+        { label: "How It Works", href: "/#process" },
+        { label: "How We Quote", href: "/#pricing" },
+        { label: "Guarantees", href: "/#approach" },
         { label: "Start Project", href: "#contact" },
       ],
     },
     {
       category: "Services",
       links: [
-        { label: "Custom Web Apps", href: "#estimator" },
+        ...services.map(({ slug, label }) => ({ label, href: `/${slug}` })),
         { label: "Fix Broken Builds", href: "#contact" },
       ],
     },
@@ -73,9 +74,9 @@ export default function Footer({ footer }: FooterProps) {
   return (
     <footer className="relative pt-12 pb-10 border-t border-white/10 bg-[#000000] overflow-hidden">
       <div className="container-custom relative z-10 px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <Link href="/" className="flex h-10 w-fit items-center">
               <Image
                 src="/nexfound-wordmark.svg"
@@ -93,7 +94,7 @@ export default function Footer({ footer }: FooterProps) {
           </div>
 
           {/* Navigation Links */}
-          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-6">
+          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 break-words">
             {footerLinks.map((group) => (
               <div key={group.category} className="space-y-3.5">
                 <h3 className="text-xs font-mono font-semibold tracking-wider text-[#F5F5F7] uppercase">
@@ -125,13 +126,13 @@ export default function Footer({ footer }: FooterProps) {
             <p className="text-xs text-[#A1A1A6] leading-relaxed">
               Answer four questions to outline your first release.
             </p>
-            <a
-              href="#estimator"
+            <Link
+              href="/#estimator"
               className="btn-secondary py-2.5 px-4 text-xs inline-flex"
             >
               <span>Open Scope Planner</span>
               <span>→</span>
-            </a>
+            </Link>
           </div>
         </div>
 

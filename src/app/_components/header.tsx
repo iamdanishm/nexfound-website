@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
+import ServiceMenu from "./service-menu";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -55,7 +56,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 900 && isMobileMenuOpen) {
+      if (window.innerWidth >= 1024 && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
       }
     };
@@ -92,37 +93,22 @@ export default function Header() {
       const target = e.currentTarget.getAttribute("href");
       if (!target) return;
 
-      if (target.startsWith("#")) {
+      setIsMobileMenuOpen(false);
+      const hash = target.replace(/^\//, "");
+      if (document.getElementById(hash.slice(1))) {
         e.preventDefault();
-        if (window.location.pathname !== "/") {
-          sessionStorage.setItem("scrollToSection", target);
-          window.location.href = "/";
-        } else {
-          smoothScrollTo(target);
-          setIsMobileMenuOpen(false);
-        }
+        smoothScrollTo(hash);
       }
     },
     [smoothScrollTo]
   );
-
-  useEffect(() => {
-    const scrollTarget = sessionStorage.getItem("scrollToSection");
-    if (scrollTarget) {
-      const timer = setTimeout(() => {
-        smoothScrollTo(scrollTarget);
-        sessionStorage.removeItem("scrollToSection");
-      }, 150);
-      return () => clearTimeout(timer);
-    }
-  }, [smoothScrollTo]);
 
   return (
     <>
       {isMobileMenuOpen && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 bg-black/80 backdrop-blur-md z-40 min-[900px]:hidden"
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-40 lg:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
@@ -156,13 +142,14 @@ export default function Header() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden min-[900px]:flex items-center gap-1 lg:gap-2">
+            <nav className="hidden lg:flex items-center gap-1 lg:gap-2">
+              <ServiceMenu />
               {TEXTS.NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={`/${link.href}`}
                   onClick={handleNavClick}
-                  className="px-3.5 py-2 text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors rounded-lg"
+                  className="px-2 xl:px-3.5 py-2 text-sm font-medium text-[#A1A1A6] hover:text-[#F5F5F7] transition-colors rounded-lg"
                 >
                   {link.label}
                 </a>
@@ -170,7 +157,7 @@ export default function Header() {
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden min-[900px]:flex items-center">
+            <div className="hidden lg:flex items-center">
               <a
                 href="#contact"
                 onClick={handleNavClick}
@@ -185,7 +172,7 @@ export default function Header() {
               ref={menuButton}
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="min-[900px]:hidden relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-white"
+              className="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-white"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
               aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined}
@@ -212,12 +199,13 @@ export default function Header() {
 
           {/* Mobile Navigation Dropdown */}
           {isMobileMenuOpen && (
-            <nav id="mobile-navigation" aria-label="Mobile navigation" className="mt-2.5 min-[900px]:hidden bg-[#0A0A0C] p-4 rounded-2xl shadow-2xl w-full border border-white/12">
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="mt-2.5 max-h-[calc(100dvh-110px)] overflow-y-auto lg:hidden bg-[#0A0A0C] p-4 rounded-2xl shadow-2xl w-full border border-white/12">
               <div className="flex flex-col gap-1">
+                <ServiceMenu onSelect={() => setIsMobileMenuOpen(false)} />
                 {TEXTS.NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={`/${link.href}`}
                     onClick={handleNavClick}
                     className="flex items-center justify-between p-3 rounded-xl text-sm font-medium text-[#F5F5F7] hover:bg-white/[0.06] transition-colors"
                   >
