@@ -49,11 +49,6 @@ const METADATA_TEXTS = {
   TWITTER_TITLE: "Nexfound | Custom Apps & Software for Non-Technical Founders",
   TWITTER_DESCRIPTION:
     "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
-  ICONS: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-    shortcut: "/favicon.ico",
-  },
   REFERRER: "origin-when-cross-origin",
 } as const;
 
@@ -105,7 +100,14 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: METADATA_TEXTS.ICONS,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico",
+  },
   referrer: METADATA_TEXTS.REFERRER,
 };
 
