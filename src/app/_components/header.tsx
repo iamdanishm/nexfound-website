@@ -3,7 +3,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import nexfoundMark from "../../../public/nexfound-mark.webp";
 
 const TEXTS = {
   NAV_LINKS: [
@@ -13,8 +12,6 @@ const TEXTS = {
     { href: "#approach", label: "Guarantees" },
   ],
   CTA_BUTTON: "Start Project",
-  ALT_TEXT: "Nexfound Monogram",
-  BRAND_NAME: "Nexfound",
 } as const;
 
 export default function Header() {
@@ -58,7 +55,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768 && isMobileMenuOpen) {
+      if (window.innerWidth >= 900 && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
       }
     };
@@ -125,7 +122,7 @@ export default function Header() {
       {isMobileMenuOpen && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 bg-black/80 backdrop-blur-md z-40 md:hidden"
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-40 min-[900px]:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
@@ -141,30 +138,25 @@ export default function Header() {
               isScrolled ? "shadow-[0_16px_40px_rgba(0,0,0,0.85)]" : ""
             }`}
           >
-            {/* Brand Logo & Name (Keeps Golden Logo Mark) */}
+            {/* Brand Logo & Name */}
             <Link
               href="/"
-              className="flex items-center gap-2.5 focus:outline-none"
+              className="flex h-10 shrink-0 items-center"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <div className="w-10 h-10 flex items-center justify-center">
-                <Image
-                  src={nexfoundMark}
-                  alt={TEXTS.ALT_TEXT}
-                  width={40}
-                  height={40}
-                  className="w-full h-full object-contain"
-                  loading="eager"
-                  unoptimized
-                />
-              </div>
-              <span className="font-display font-semibold text-xl sm:text-2xl tracking-tight text-[#F5F5F7]">
-                {TEXTS.BRAND_NAME}.
-              </span>
+              <Image
+                src="/nexfound-wordmark.svg"
+                alt="Nexfound"
+                width={1512}
+                height={265}
+                className="h-auto w-32 sm:w-36"
+                loading="eager"
+                unoptimized
+              />
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+            <nav className="hidden min-[900px]:flex items-center gap-1 lg:gap-2">
               {TEXTS.NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
@@ -178,7 +170,7 @@ export default function Header() {
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden md:flex items-center">
+            <div className="hidden min-[900px]:flex items-center">
               <a
                 href="#contact"
                 onClick={handleNavClick}
@@ -193,7 +185,7 @@ export default function Header() {
               ref={menuButton}
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-white"
+              className="min-[900px]:hidden relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-white"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
               aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined}
@@ -220,7 +212,7 @@ export default function Header() {
 
           {/* Mobile Navigation Dropdown */}
           {isMobileMenuOpen && (
-            <nav id="mobile-navigation" aria-label="Mobile navigation" className="mt-2.5 md:hidden bg-[#0A0A0C] p-4 rounded-2xl shadow-2xl w-full border border-white/12">
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="mt-2.5 min-[900px]:hidden bg-[#0A0A0C] p-4 rounded-2xl shadow-2xl w-full border border-white/12">
               <div className="flex flex-col gap-1">
                 {TEXTS.NAV_LINKS.map((link) => (
                   <a

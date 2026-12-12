@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import nexfoundMark from "../../../public/nexfound-mark.webp";
 
 const TEXTS = {
   DESCRIPTION_DEFAULT:
@@ -75,22 +74,17 @@ export default function Footer({ footer }: FooterProps) {
     <footer className="relative pt-12 pb-10 border-t border-white/10 bg-[#000000] overflow-hidden">
       <div className="container-custom relative z-10 px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
-          {/* Brand Column (Keeps Golden Logo Mark) */}
+          {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 flex items-center justify-center">
-                <Image
-                  src={nexfoundMark}
-                  alt="Nexfound."
-                  width={40}
-                  height={40}
-                  className="w-full h-full object-contain"
-                  unoptimized
-                />
-              </div>
-              <span className="font-display font-semibold text-xl sm:text-2xl tracking-tight text-[#F5F5F7]">
-                Nexfound.
-              </span>
+            <Link href="/" className="flex h-10 w-fit items-center">
+              <Image
+                src="/nexfound-wordmark.svg"
+                alt="Nexfound"
+                width={1512}
+                height={265}
+                className="h-auto w-32 sm:w-36"
+                unoptimized
+              />
             </Link>
 
             <p className="text-sm text-[#A1A1A6] leading-relaxed max-w-sm">
