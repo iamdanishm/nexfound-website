@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Header from "../../_components/header";
 import ContactFooter from "../../_components/contact-footer";
 import { EstimateProvider } from "../../_components/estimate-context";
-import { pageMetadata, siteUrl } from "../../seo";
+import { business } from "../../business";
+import { organizationId, pageMetadata, serviceId, siteUrl } from "../../seo";
 import { services } from "../../services";
 import { content } from "./content";
 import Example from "./example";
@@ -34,11 +35,12 @@ export default async function ServicePage({ params }: Props) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": serviceId(slug),
     name: label,
     description,
     url: `${siteUrl}/${slug}`,
-    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Nexfound" },
-    areaServed: "Worldwide",
+    provider: { "@type": "Organization", "@id": organizationId, name: business.name },
+    areaServed: business.areaServed,
   };
 
   return (

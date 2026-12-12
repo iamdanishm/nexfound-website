@@ -1,5 +1,6 @@
 "use client";
 
+import { business, whatsappUrl } from "../business";
 import { services } from "../services";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -17,8 +18,8 @@ type CTAProps = {
 const PLATFORMS = ["Web App", "Mobile App", "Internal Business Tool"];
 
 export default function CTA({
-  contactEmail = "hello@nexfound.in",
-  contactPhone = "+91 9321456661",
+  contactEmail = business.email,
+  contactPhone = business.phone,
 }: CTAProps) {
   const [idea, setIdea] = useState("");
   const pathname = usePathname();
@@ -123,7 +124,7 @@ ${idea}
                   Direct WhatsApp Access
                 </div>
                 <a
-                  href={`https://wa.me/919321456661?text=${whatsappMessage}`}
+                  href={`${whatsappUrl(contactPhone)}?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary w-full py-3 px-4 text-xs sm:text-sm"
@@ -132,7 +133,9 @@ ${idea}
                   <span>→</span>
                 </a>
                 <div className="text-[11px] text-[#8E8E93] text-center font-mono">
-                  {contactPhone} · {contactEmail}
+                  <a className="hover:underline" href={`tel:${contactPhone.replace(/\s/g, "")}`}>{contactPhone}</a>
+                  {" · "}
+                  <a className="hover:underline" href={`mailto:${contactEmail}`}>{contactEmail}</a>
                 </div>
               </div>
 

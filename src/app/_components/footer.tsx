@@ -1,5 +1,6 @@
 "use client";
 
+import { business, whatsappUrl } from "../business";
 import { services } from "../services";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,8 +30,8 @@ const TEXTS = {
       category: "Contact",
       links: [
         { label: "Send Project Brief", href: "#contact" },
-        { label: "WhatsApp Chat", href: "https://wa.me/919321456661" },
-        { label: "hello@nexfound.in", href: "mailto:hello@nexfound.in" },
+        { label: "WhatsApp Chat", href: whatsappUrl() },
+        { label: business.email, href: `mailto:${business.email}` },
       ],
     },
   ],
@@ -150,7 +151,7 @@ export default function Footer({ footer }: FooterProps) {
               Terms &amp; Conditions
             </Link>
             <a
-              href="https://wa.me/919321456661"
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#F5F5F7] transition-colors"
@@ -158,10 +159,10 @@ export default function Footer({ footer }: FooterProps) {
               WhatsApp
             </a>
             <a
-              href="mailto:hello@nexfound.in"
+              href={`mailto:${business.email}`}
               className="hover:text-[#F5F5F7] transition-colors"
             >
-              hello@nexfound.in
+              {business.email}
             </a>
           </div>
         </div>
