@@ -4,53 +4,7 @@ import "./(site)/globals.css";
 import { Toaster } from "react-hot-toast";
 import BackgroundCanvas from "./_components/background-canvas";
 import ServiceWorkerRegister from "./_components/sw-register";
-
-// Text constants for metadata
-const METADATA_TEXTS = {
-  TITLE_DEFAULT: "Nexfound | Custom Apps & Software for Non-Technical Founders",
-  TITLE_TEMPLATE: "%s | Nexfound",
-  DESCRIPTION:
-    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
-  KEYWORDS: [
-    "Nexfound",
-    "nexfound",
-    "nexfound.in",
-    "nexfoundco",
-    "Nexfoundco",
-    "MVP development",
-    "web vs mobile first",
-    "product scoping",
-    "digital product development",
-    "custom software development",
-    "codebase rescue",
-    "startup MVP",
-    "founder technical partner",
-  ],
-  APPLICATION_NAME: "Nexfound",
-  CATEGORY: "Technology Services",
-  METADATA_BASE_URL: "https://nexfound.in",
-  ALTERNATES_CANONICAL: "https://nexfound.in",
-  OG_TITLE: "Nexfound | Custom Apps & Software for Non-Technical Founders",
-  OG_DESCRIPTION:
-    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
-  OG_TYPE: "website",
-  OG_LOCALE: "en_US",
-  OG_COUNTRY_NAME: "India",
-  OG_EMAILS: ["hello@nexfound.in"],
-  OG_IMAGES: [
-    {
-      url: "/og-image.jpg",
-      width: 1200,
-      height: 630,
-      alt: "Nexfound - Custom Apps & Software for Non-Technical Founders",
-    },
-  ],
-  TWITTER_CARD: "summary_large_image",
-  TWITTER_TITLE: "Nexfound | Custom Apps & Software for Non-Technical Founders",
-  TWITTER_DESCRIPTION:
-    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
-  REFERRER: "origin-when-cross-origin",
-} as const;
+import { siteUrl } from "./seo";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -59,47 +13,11 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: METADATA_TEXTS.TITLE_DEFAULT,
-    template: METADATA_TEXTS.TITLE_TEMPLATE,
-  },
-  description: METADATA_TEXTS.DESCRIPTION,
-  keywords: METADATA_TEXTS.KEYWORDS as unknown as string[],
-  applicationName: METADATA_TEXTS.APPLICATION_NAME,
-  category: METADATA_TEXTS.CATEGORY,
-  metadataBase: new URL(METADATA_TEXTS.METADATA_BASE_URL),
-  alternates: {
-    canonical: METADATA_TEXTS.ALTERNATES_CANONICAL,
-    languages: {
-      "en-US": METADATA_TEXTS.ALTERNATES_CANONICAL,
-    },
-  },
-  openGraph: {
-    siteName: METADATA_TEXTS.APPLICATION_NAME,
-    title: METADATA_TEXTS.OG_TITLE,
-    description: METADATA_TEXTS.OG_DESCRIPTION,
-    type: METADATA_TEXTS.OG_TYPE,
-    locale: METADATA_TEXTS.OG_LOCALE,
-    url: METADATA_TEXTS.METADATA_BASE_URL,
-    countryName: METADATA_TEXTS.OG_COUNTRY_NAME,
-    emails: METADATA_TEXTS.OG_EMAILS as unknown as string[],
-    images: METADATA_TEXTS.OG_IMAGES as unknown as {
-      url: string;
-      width: number;
-      height: number;
-      alt: string;
-    }[],
-  },
-  twitter: {
-    card: METADATA_TEXTS.TWITTER_CARD,
-    title: METADATA_TEXTS.TWITTER_TITLE,
-    description: METADATA_TEXTS.TWITTER_DESCRIPTION,
-    images: ["/og-image.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(siteUrl),
+  title: { default: "Nexfound", template: "%s | Nexfound" },
+  applicationName: "Nexfound",
+  category: "Technology Services",
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
@@ -108,94 +26,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
     shortcut: "/favicon.ico",
   },
-  referrer: METADATA_TEXTS.REFERRER,
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://nexfound.in/#website",
-      "url": "https://nexfound.in",
-      "name": "Nexfound",
-      "description":
-        "Nexfound builds custom apps and software for non-technical founders and startups, with project-specific quotes and milestone payments with Day-1 code and account ownership.",
-      "publisher": {
-        "@id": "https://nexfound.in/#organization",
-      },
-      "inLanguage": "en-US",
-    },
-    {
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": "https://nexfound.in/#organization",
-      "name": "Nexfound",
-      "alternateName": ["Nexfound Studio", "Nexfound Technologies"],
-      "url": "https://nexfound.in",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://nexfound.in/#logo",
-        "url": "https://nexfound.in/apple-touch-icon.png",
-        "caption": "Nexfound",
-      },
-      "image": "https://nexfound.in/og-image.jpg",
-      "description":
-        "Nexfound builds custom apps and software for non-technical founders and startups, with project-specific quotes and milestone payments with Day-1 code and account ownership.",
-      "email": "hello@nexfound.in",
-      "currenciesAccepted": "INR",
-      "paymentAccepted": "UPI, Credit Card, Bank Transfer, Stripe",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "IN",
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "India",
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Custom Apps & Software Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Focused Business Tool",
-              "description":
-                "Single-workflow web tools, booking portals, and internal dashboards built in your own accounts from Day 1.",
-            },
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Customer Web App / Subscription",
-              "description":
-                "Custom web applications with user accounts, dashboards, and recurring or one-time payments.",
-            },
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Mobile App (iOS & Android)",
-              "description":
-                "Native iOS and Android mobile apps built for Apple App Store and Google Play Store.",
-            },
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Multi-Role Platform / Marketplace",
-              "description":
-                "Two-sided marketplaces and multi-role platforms scoped by screen count and integrations.",
-            },
-          },
-        ],
-      },
-    },
-  ],
+  referrer: "origin-when-cross-origin",
 };
 
 export default function RootLayout({
@@ -205,14 +36,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={plusJakarta.variable}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd),
-          }}
-        />
-      </head>
       <body className="m-0 p-0 relative min-h-screen bg-[#000000] text-[#F5F5F7] font-sans antialiased overflow-x-hidden selection:bg-white/20 selection:text-white">
         <BackgroundCanvas />
 

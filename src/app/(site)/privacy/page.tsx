@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import Link from "next/link";
 
 const description =
   "How Nexfound handles project enquiries from its website, Facebook and Instagram lead forms, and WhatsApp.";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description,
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "Privacy Policy | Nexfound",
-    description,
-    url: "/privacy",
-    type: "website",
-  },
-  twitter: { title: "Privacy Policy | Nexfound", description },
-};
+export const metadata = pageMetadata("/privacy", "Privacy Policy", description);
 
 export default function PrivacyPage() {
   return (
