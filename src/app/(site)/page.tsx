@@ -9,15 +9,68 @@ import ContactFooter from "../_components/contact-footer";
 
 import { EstimateProvider } from "../_components/estimate-context";
 
-export const metadata = {
-  title: "Custom Apps & Software for Non-Technical Founders",
-  description:
-    "Turn your idea into a real app and own everything from Day 1. Get a quote based on your project requirements and pay in milestones.",
+import { pageMetadata, siteUrl } from "../seo";
+
+const description =
+  "Nexfound builds custom software, web and mobile apps, and internal tools for startups and businesses worldwide from Thane, Maharashtra, India.";
+
+export const metadata = pageMetadata(
+  "/",
+  "Custom Software & App Development Company in India",
+  description,
+);
+
+const organizationId = `${siteUrl}/#organization`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Nexfound",
+      inLanguage: "en",
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "Nexfound",
+      url: siteUrl,
+      logo: `${siteUrl}/apple-touch-icon.png`,
+      email: "hello@nexfound.in",
+      description,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Thane",
+        addressRegion: "Maharashtra",
+        addressCountry: "IN",
+      },
+      areaServed: "Worldwide",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Software development services",
+        itemListElement: [
+          "Custom software development",
+          "Web application development",
+          "Mobile app development",
+          "Internal business tools",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    },
+  ],
 };
 
 export default function Home() {
   return (
     <EstimateProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Header />
 
       <main className="relative z-10 text-[#F5F5F7]">

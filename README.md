@@ -25,7 +25,7 @@ CONTACT_EMAIL=you@example.com
 | --- | --- |
 | `RESEND_API_KEY` | Server-side Resend credential. The contact route initializes the client when loaded. Use a key authorized to send from the verified `send.nexfound.in` domain to test email delivery. |
 | `CONTACT_EMAIL` | Enquiry inbox. Defaults to `hello@nexfound.in`. Set this to a test inbox for local form submissions. |
-| `NEXT_PUBLIC_SITE_URL` | Optional base URL for the sitemap and the sitemap link in `robots.txt`. Defaults to `https://nexfound.in`. |
+| `NEXT_PUBLIC_SITE_URL` | Optional public origin for canonical URLs, social metadata, structured data, sitemap and robots.txt. Defaults to `https://nexfound.in`. |
 
 Start the development server and open [http://localhost:3000](http://localhost:3000).
 

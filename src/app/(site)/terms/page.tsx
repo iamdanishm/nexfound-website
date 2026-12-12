@@ -1,21 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import Link from "next/link";
 
 const description =
   "Nexfound’s terms for project estimates, milestone payments, refunds, code ownership, and post-handover support.";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description,
-  alternates: { canonical: "/terms" },
-  openGraph: {
-    title: "Terms & Conditions | Nexfound",
-    description,
-    url: "/terms",
-    type: "website",
-  },
-  twitter: { title: "Terms & Conditions | Nexfound", description },
-};
+export const metadata = pageMetadata("/terms", "Terms & Conditions", description);
 
 export default function TermsPage() {
   return (
