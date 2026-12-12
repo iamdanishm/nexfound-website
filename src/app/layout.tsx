@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
-      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/nexfound-rounded.ico", sizes: "16x16 32x32 48x48 64x64" },
+      { url: "/nexfound-rounded.svg", type: "image/svg+xml", sizes: "any" },
     ],
     apple: "/apple-touch-icon.png",
-    shortcut: "/favicon.ico",
+    shortcut: "/nexfound-rounded.ico",
   },
   referrer: "origin-when-cross-origin",
 };
