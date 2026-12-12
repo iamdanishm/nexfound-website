@@ -2,7 +2,7 @@
 
 This repository powers [nexfound.in](https://nexfound.in), the website for Nexfound, a product engineering studio that builds custom web apps, mobile apps, and internal tools for non-technical founders.
 
-Visitors can use the scope estimator to get a budget range, a timeline, and a suggested first-release scope. The site also explains Nexfound’s milestone-based build process and lets founders submit a project brief or request a tailored plan. Both forms send enquiries through Resend.
+Visitors can use the scope planner to outline a first release and request a custom quote. The site also explains Nexfound’s milestone-based build process and lets founders submit a project brief or request a tailored plan. Both forms send enquiries through Resend.
 
 ## Run locally
 
@@ -40,8 +40,8 @@ The site uses Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS 4.
 | Path | What it controls |
 | --- | --- |
 | [`src/app/(site)/page.tsx`](src/app/%28site%29/page.tsx) | Homepage layout and section order. |
-| [`src/app/_components/`](src/app/_components/) | Homepage sections, including the scope estimator, pricing, and project brief form. |
-| [`src/lib/scope-pricing.ts`](src/lib/scope-pricing.ts) | Estimator rules for budget ranges, timelines, and suggested first-release features. |
+| [`src/app/_components/`](src/app/_components/) | Homepage sections, including the scope planner, quote factors, and project brief form. |
+| [`src/lib/scope-pricing.ts`](src/lib/scope-pricing.ts) | Project summaries and suggested first-release features. |
 | [`src/app/api/contact/`](src/app/api/contact/) | `POST /api/contact`, Resend delivery, and the email template. |
 | [`src/app/(site)/globals.css`](src/app/%28site%29/globals.css) | Global styles. |
 | [`src/app/layout.tsx`](src/app/layout.tsx) | Root layout, font, and site metadata. |

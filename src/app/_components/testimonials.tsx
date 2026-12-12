@@ -6,7 +6,7 @@ const FAQS = [
   {
     question: "Why don't you show client logos or past portfolios?",
     answer:
-      "We do not pad our site with fake mockups or break client confidentiality. Instead of asking you to trust old screenshots, we give you the 60-Second Scope Estimator to test upfront, put all code in your own accounts from Day 1, and split payments into milestones so you only pay as you see working software.",
+      "We do not pad our site with fake mockups or break client confidentiality. Instead of asking you to trust old screenshots, we give you the Scope Planner to test upfront, put all code in your own accounts from Day 1, and split payments into milestones so you only pay as you see working software.",
   },
   {
     question: "What happens if I want to switch developers later?",
@@ -16,7 +16,7 @@ const FAQS = [
   {
     question: "Can you build both web apps and iOS/Android mobile apps?",
     answer:
-      "Yes. Focused web apps start from ₹45,000, and native iOS & Android mobile apps start from ₹95,000. If a mobile-friendly web app can validate your idea faster and cheaper first, we will tell you honestly before you spend extra.",
+      "Yes. We build web apps and native mobile apps. We’ll review your users’ needs and recommend which platform to launch first.",
   },
   {
     question: "What happens if my project needs changes mid-build?",

@@ -1,21 +1,3 @@
-export type CurrencyCode = "INR" | "USD";
-
-export const CURRENCY_CONFIG: Record<
-  CurrencyCode,
-  { symbol: string; startingFloor: string; multiRoleFloor: string }
-> = {
-  INR: {
-    symbol: "₹",
-    startingFloor: "₹45,000",
-    multiRoleFloor: "₹1,25,000",
-  },
-  USD: {
-    symbol: "$",
-    startingFloor: "$750",
-    multiRoleFloor: "$2,000",
-  },
-};
-
 export type SoftwareType =
   | "focused-tool"
   | "customer-app"
@@ -33,77 +15,34 @@ export interface EstimatorInput {
 }
 
 export interface EstimatorResult {
-  minInr: number;
-  maxInr: number;
-  budgetLabel: string;
-  timelineLabel: string;
+  summary: string;
   complexityLabel: string;
   v1Included: string[];
   v1Skipped: string[];
   stageNote?: string;
 }
 
-function formatInr(amount: number): string {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
-
 export function calculateScopeEstimate(input: EstimatorInput): EstimatorResult {
-  let minInr = 45000;
-  let maxInr = 65000;
-  let minWeeks = 2;
-  let maxWeeks = 3;
-
-  // 1. Software Type
-  if (input.softwareType === "customer-app") {
-    minInr += 30000; // ₹75,000 base
-    maxInr += 55000;
-    minWeeks += 1;
-    maxWeeks += 1;
-  } else if (input.softwareType === "mobile-app") {
-    minInr += 50000; // ₹95,000 base for iOS & Android
-    maxInr += 90000;
-    minWeeks += 2;
-    maxWeeks += 3;
-  } else if (input.softwareType === "marketplace") {
-    minInr += 80000; // ₹1,25,000 base (matches multiRoleFloor)
-    maxInr += 135000;
-    minWeeks += 2;
-    maxWeeks += 3;
-  }
-
-  // 2. Login & Access
-  if (input.loginAccess === "user-accounts") {
-    minInr += 10000;
-    maxInr += 15000;
-  } else if (input.loginAccess === "multi-role") {
-    minInr += 25000;
-    maxInr += 45000;
-    maxWeeks += 1;
-  }
-
-  // 3. Payments
-  if (input.payments === "one-time") {
-    minInr += 10000;
-    maxInr += 15000;
-  } else if (input.payments === "subscriptions") {
-    minInr += 20000;
-    maxInr += 35000;
-    maxWeeks += 1;
-  }
-
-  // 4. Current Stage
-  let stageNote: string | undefined;
-  if (input.stage === "designs") {
-    minInr = Math.max(45000, minInr - 10000);
-    maxInr = Math.max(55000, maxInr - 15000);
-    minWeeks = Math.max(1, minWeeks - 1);
-    maxWeeks = Math.max(2, maxWeeks - 1);
-    stageNote = "Final screen designs save roughly 1 week of design work.";
-  } else if (input.stage === "rescue") {
-    minInr += 10000;
-    maxInr += 25000;
-    stageNote = "Includes an initial code audit and cleanup before adding new features.";
-  }
+  const access = {
+    none: "No login",
+    "user-accounts": "Customer accounts",
+    "multi-role": "Admin, team and customer access",
+  }[input.loginAccess];
+  const payments = {
+    none: "No payments",
+    "one-time": "One-time checkout",
+    subscriptions: "Subscriptions",
+  }[input.payments];
+  const stage = {
+    idea: "Idea stage",
+    designs: "Designs ready",
+    rescue: "Existing build",
+  }[input.stage];
+  const stageNote = {
+    idea: "Start by mapping the main task your first users need to complete.",
+    designs: "We’ll review your designs to confirm which screens are ready to build.",
+    rescue: "We’ll review the existing code before recommending changes.",
+  }[input.stage];
 
   const v1Included: string[] = [
     input.softwareType === "mobile-app"
@@ -146,10 +85,7 @@ export function calculateScopeEstimate(input: EstimatorInput): EstimatorResult {
   };
 
   return {
-    minInr,
-    maxInr,
-    budgetLabel: `${formatInr(minInr)} – ${formatInr(maxInr)}`,
-    timelineLabel: `${minWeeks}–${maxWeeks} Weeks`,
+    summary: [complexityLabelMap[input.softwareType], access, payments, stage].join(" · "),
     complexityLabel: complexityLabelMap[input.softwareType],
     v1Included,
     v1Skipped,

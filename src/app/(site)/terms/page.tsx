@@ -31,15 +31,15 @@ export default function TermsPage() {
         Terms &amp; Conditions
       </h1>
       <p className="mt-3 text-sm text-[#A1A1A6]">
-        Last updated <time dateTime="2026-12-06">6 December 2026</time>
+        Last updated <time dateTime="2026-12-12">12 December 2026</time>
       </p>
 
       <div className="mt-8 space-y-8 leading-relaxed text-[#D1D1D6]">
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-white">Estimates and planning</h2>
           <p>
-            Nexfound’s website pricing and scope estimator provide indicative
-            budgets and timelines. Initial planning can take place before
+            The scope planner suggests features for a first release. Nexfound
+            prepares a quote and timeline after reviewing your requirements. Initial planning can take place before
             payment. Before coding begins, Nexfound and the client agree in
             writing on the features, user flows, deliverables, price, and
             milestone schedule.

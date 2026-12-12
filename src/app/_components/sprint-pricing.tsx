@@ -1,56 +1,24 @@
 "use client";
 
 import ScrollReveal from "./scroll-reveal";
-import { CURRENCY_CONFIG } from "@/lib/scope-pricing";
-
-interface ComplexityAnchor {
-  id: string;
-  name: string;
-  range: string;
-  timeline: string;
-  summary: string;
-  examples: string[];
-}
-
-const COMPLEXITY_ANCHORS: ComplexityAnchor[] = [
+const QUOTE_FACTORS = [
   {
-    id: "focused",
-    name: "Focused Business Tool",
-    range: `From ${CURRENCY_CONFIG.INR.startingFloor}`,
-    timeline: "2–3 Weeks",
-    summary:
-      "Best for validating one clear business workflow without paying for features you do not need yet.",
-    examples: [
-      "Client intake portal or booking tool",
-      "Simple paid directory or calculator",
-      "User sign-in + single payment flow",
-    ],
+    id: "workflow",
+    name: "What people need to do",
+    summary: "A booking form can be simple. Adding staff schedules, approvals, and reminders changes the work involved.",
+    examples: ["Screens and user journeys", "Customer and team access", "Reports and admin tools"],
   },
   {
-    id: "customer-app",
-    name: "Customer Web App / Subscription",
-    range: "₹75,000 – ₹1,25,000+",
-    timeline: "3–5 Weeks",
-    summary:
-      "For products where customers sign up, manage data, and pay one-time or recurring fees.",
-    examples: [
-      "Customer dashboard + admin view",
-      "Recurring subscriptions & invoices",
-      "Automated email or WhatsApp alerts",
-    ],
+    id: "platform",
+    name: "Where it needs to work",
+    summary: "We’ll help you decide whether a mobile-friendly web app covers your first release or you need a dedicated app.",
+    examples: ["Web, iOS, and Android", "Offline access", "Device features like GPS"],
   },
   {
-    id: "multi-role",
-    name: "Mobile App (iOS & Android) / Marketplace",
-    range: "From ₹95,000 / ₹1,25,000+",
-    timeline: "4–8 Weeks",
-    summary:
-      "Priced fairly based on how many screens, user types, and external tools (like WhatsApp or UPI) you need.",
-    examples: [
-      "iOS & Android phone apps or buyer/seller views",
-      "Multi-vendor payouts & order tracking",
-      "Custom workflows & external connections",
-    ],
+    id: "integrations",
+    name: "What it connects to",
+    summary: "We check which services you already use and how your software needs to exchange data with them.",
+    examples: ["Payments and subscriptions", "WhatsApp and email reminders", "Existing software and data imports"],
   },
 ];
 
@@ -66,49 +34,39 @@ export default function SprintPricing() {
           <div className="text-center mb-10 sm:mb-12">
             <ScrollReveal variant="fade-lift">
               <div className="studio-badge mb-3.5">
-                <span>Fair Scope-Based Pricing</span>
+                <span>How We Quote</span>
               </div>
             </ScrollReveal>
 
             <ScrollReveal variant="clip" as="h2" className="mb-3">
               <span className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-[#F5F5F7]">
-                Projects start from ₹45,000.
+                What goes into your quote?
               </span>
             </ScrollReveal>
 
             <ScrollReveal variant="fade-lift" delay={80}>
               <p className="text-sm sm:text-base text-[#A1A1A6] max-w-2xl mx-auto leading-relaxed">
-                A simple tool should not cost the same as a complex marketplace. Your final fixed quote depends strictly on what your product actually needs.
+                Tell us the main task your software should make easier. We’ll review these three areas with you and agree on a fixed price for the work before coding begins.
               </p>
             </ScrollReveal>
           </div>
 
-          {/* Complexity Reference Anchors */}
+          {/* Quote factors */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-            {COMPLEXITY_ANCHORS.map((tier, idx) => (
-              <ScrollReveal key={tier.id} variant="fade-lift" delay={80 + idx * 80}>
+            {QUOTE_FACTORS.map((factor, idx) => (
+              <ScrollReveal key={factor.id} variant="fade-lift" delay={80 + idx * 80}>
                 <div className="apple-card h-full rounded-2xl p-6 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-mono text-[#A1A1A6] uppercase tracking-wider">
-                        {tier.timeline}
-                      </span>
-                    </div>
-
                     <h3 className="text-lg font-display font-semibold text-[#F5F5F7] mb-2">
-                      {tier.name}
+                      {factor.name}
                     </h3>
 
-                    <div className="text-2xl sm:text-3xl font-display font-semibold text-[#F5F5F7] mb-3 tabular-nums">
-                      {tier.range}
-                    </div>
-
                     <p className="text-xs sm:text-sm text-[#A1A1A6] leading-relaxed mb-5">
-                      {tier.summary}
+                      {factor.summary}
                     </p>
 
                     <div className="space-y-2 pt-4 border-t border-white/10">
-                      {tier.examples.map((ex) => (
+                      {factor.examples.map((ex) => (
                         <div
                           key={ex}
                           className="flex items-start gap-2 text-xs text-[#F5F5F7]"
@@ -130,7 +88,7 @@ export default function SprintPricing() {
               href="#estimator"
               className="btn-primary py-3 px-7 text-xs sm:text-sm"
             >
-              Calculate Your Exact Range →
+              Plan Your First Release →
             </a>
             <a
               href="#contact"

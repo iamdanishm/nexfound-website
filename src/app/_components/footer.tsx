@@ -6,14 +6,14 @@ import nexfoundMark from "../../../public/nexfound-mark.webp";
 
 const TEXTS = {
   DESCRIPTION_DEFAULT:
-    "Custom apps and software for non-technical founders, built in your own accounts from Day 1, starting from ₹45,000.",
+    "Custom apps and software for non-technical founders, built in your own accounts from Day 1.",
   FOOTER_LINKS_DEFAULT: [
     {
       category: "Navigation",
       links: [
-        { label: "Estimate Scope", href: "#estimator" },
+        { label: "Plan Your Build", href: "#estimator" },
         { label: "How It Works", href: "#process" },
-        { label: "Pricing", href: "#pricing" },
+        { label: "How We Quote", href: "#pricing" },
         { label: "Guarantees", href: "#approach" },
         { label: "Start Project", href: "#contact" },
       ],
@@ -126,16 +126,16 @@ export default function Footer({ footer }: FooterProps) {
           {/* Quick Action Column */}
           <div className="lg:col-span-3 space-y-3.5">
             <h3 className="text-xs font-mono font-semibold tracking-wider text-[#F5F5F7] uppercase">
-              Estimate Your Build
+              Plan Your First Release
             </h3>
             <p className="text-xs text-[#A1A1A6] leading-relaxed">
-              Get an instant budget range and version-one scope plan in 60 seconds.
+              Answer four questions to outline your first release.
             </p>
             <a
               href="#estimator"
               className="btn-secondary py-2.5 px-4 text-xs inline-flex"
             >
-              <span>Open Scope Estimator</span>
+              <span>Open Scope Planner</span>
               <span>→</span>
             </a>
           </div>

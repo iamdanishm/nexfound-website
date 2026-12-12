@@ -26,7 +26,7 @@ export default function CTA({
   const inferredPlatform = softwareType === "mobile-app" ? "Mobile App"
     : softwareType === "focused-tool" ? "Internal Business Tool" : "Web App";
   const platform = softwareType ? inferredPlatform : manualPlatform;
-  const estimateSummary = estimate && `${estimate.complexityLabel} (${estimate.budgetLabel}, ${estimate.timelineLabel})`;
+  const estimateSummary = estimate?.summary;
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -42,7 +42,7 @@ export default function CTA({
 
     const formattedMessage = `
 [PROJECT TYPE]: ${platform}
-[ESTIMATOR SELECTION]: ${estimateSummary || "Not specified"}
+[PROJECT OUTLINE]: ${estimateSummary || "Not specified"}
 [PRODUCT IDEA]:
 ${idea}
     `.trim();
@@ -140,7 +140,7 @@ ${idea}
                 </div>
                 <div className="flex items-center gap-2.5">
                   <span className="text-[#F5F5F7]">✓</span>
-                  <span>Projects start from ₹45,000, paid in milestones</span>
+                  <span>Agree on your quote before coding starts</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <span className="text-[#F5F5F7]">✓</span>
@@ -163,7 +163,7 @@ ${idea}
 
                 {estimateSummary && (
                   <div className="mb-4 p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-[#D1D1D6]">
-                    <span className="text-[#8E8E93]">Estimator selection: </span>
+                    <span className="text-[#8E8E93]">Project outline: </span>
                     <span className="text-[#F5F5F7] font-medium">{estimateSummary}</span>
                   </div>
                 )}

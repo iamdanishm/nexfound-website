@@ -68,15 +68,15 @@ export default function ScopeEstimator() {
           {/* Header */}
           <div className="text-center mb-8 sm:mb-10">
             <div className="studio-badge mb-3">
-              <span>Free 60-Second Scope &amp; Cost Estimator</span>
+              <span>Free Scope Planner</span>
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-[#F5F5F7] mb-3">
-              Estimate your custom software build.
+              What should you build first?
             </h2>
 
             <p className="text-sm sm:text-base text-[#A1A1A6] max-w-2xl mx-auto leading-relaxed">
-              Custom software projects start at ₹45,000. Choose your app or business tool, sign-in needs, payments, and project stage to see a budget range.
+              Answer four questions to see what to include in your first release and what can wait.
             </p>
           </div>
 
@@ -213,14 +213,14 @@ export default function ScopeEstimator() {
                 </div>
               </div>
 
-              {/* Right Column: Instant Ungated Estimate + Optional Email Delivery */}
+              {/* Right Column: Project outline + Optional Email Delivery */}
               <div className="lg:col-span-6">
                 {estimate && softwareType && loginAccess && payments && stage ? (
                   <EstimateDetails key={[softwareType, loginAccess, payments, stage].join("/")}
-                    estimate={estimate} softwareType={softwareType} loginAccess={loginAccess} payments={payments} stage={stage} />
+                    estimate={estimate} softwareType={softwareType} loginAccess={loginAccess} payments={payments} />
                 ) : (
                   <p className="rounded-2xl border border-white/15 p-5 text-sm text-[#D1D1D6]">
-                    Your estimated build range will appear here once you answer all four questions.
+                    Your project outline will appear here once you answer all four questions.
                   </p>
                 )}
               </div>
@@ -232,7 +232,7 @@ export default function ScopeEstimator() {
   );
 }
 
-function EstimateDetails({ estimate, softwareType, loginAccess, payments, stage }: EstimatorInput & { estimate: EstimatorResult }) {
+function EstimateDetails({ estimate, softwareType, loginAccess, payments }: Omit<EstimatorInput, "stage"> & { estimate: EstimatorResult }) {
   const [showEmailForm, setShowEmailForm] = useState(false);
   const [email, setEmail] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -248,11 +248,8 @@ function EstimateDetails({ estimate, softwareType, loginAccess, payments, stage 
 
     setIsSending(true);
     const summaryMessage = `
-[SCOPE ESTIMATOR LEAD MAGNET]
-Category: ${estimate.complexityLabel}
-Estimated Budget: ${estimate.budgetLabel}
-Estimated Timeline: ${estimate.timelineLabel}
-Inputs: Type=${softwareType}, Login=${loginAccess}, Payments=${payments}, Stage=${stage}
+[PROJECT SCOPE REQUEST]
+Project: ${estimate.summary}
 
 Included in V1:
 ${estimate.v1Included.map((item) => `- ${item}`).join("\n")}
@@ -266,7 +263,7 @@ ${estimate.v1Skipped.map((item) => `- ${item}`).join("\n")}
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: "Scope Estimator Lead",
+          name: "Scope Planner Enquiry",
           contactMethod: "email",
           contact: trimmed,
           message: summaryMessage,
@@ -288,7 +285,7 @@ ${estimate.v1Skipped.map((item) => `- ${item}`).join("\n")}
   };
 
   const whatsappText = encodeURIComponent(
-    `Hi Nexfound! I used the Scope Estimator (${estimate.complexityLabel}, est. ${estimate.budgetLabel}, ${estimate.timelineLabel}) and want to discuss my project.`
+    `Hi Nexfound! I’d like a quote for this project: ${estimate.summary}.`
   );
 
   const marketplaceWarning =
@@ -296,35 +293,16 @@ ${estimate.v1Skipped.map((item) => `- ${item}`).join("\n")}
 
   return (
     <div className="rounded-2xl bg-[#000000] border border-white/15 p-5 sm:p-7 space-y-5">
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1A6]">
-            Your Instant Estimate
-          </div>
-          <div className="text-sm font-semibold text-[#F5F5F7] mt-0.5">
-            {estimate.complexityLabel}
-          </div>
-        </div>
-        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/10 text-[#F5F5F7]">
-          {estimate.timelineLabel}
-        </span>
+      <div aria-live="polite" className="border-b border-white/10 pb-4">
+        <h3 className="text-lg font-semibold">Your project outline</h3>
+        <p className="mt-2 text-sm text-[#D1D1D6]">{estimate.summary}</p>
       </div>
 
-      {/* Budget Range */}
       <div className="p-4 rounded-xl bg-[#111114] border border-white/10">
-        <div className="text-xs text-[#A1A1A6]">Estimated Build Range</div>
-        <div className="text-2xl sm:text-3xl font-display font-semibold text-[#F5F5F7] mt-1 tabular-nums">
-          {estimate.budgetLabel}
-        </div>
-        <div className="text-xs text-[#8E8E93] mt-1">
-          {LOGIN_OPTIONS.find(option => option.value === loginAccess)?.label} · {PAYMENT_OPTIONS.find(option => option.value === payments)?.label} · {STAGE_OPTIONS.find(option => option.value === stage)?.label}
-        </div>
-        <div className="text-xs text-[#8E8E93] mt-1">
-          Paid in 3 milestones: 40% kickoff · 30% working preview · 30% final handover
-        </div>
-        <div className="text-[11px] text-[#8E8E93] mt-2 pt-2 border-t border-white/10">
-          Ballpark estimate only. Your final fixed quote is confirmed after reviewing your exact screens and features.
-        </div>
+        <p className="text-sm">We’ll confirm your price and timeline after reviewing the features you need.</p>
+        <a href="#contact" className="inline-block mt-3 text-sm underline underline-offset-4">
+          Request a custom quote →
+        </a>
         {estimate.stageNote && (
           <div className="text-xs text-[#D1D1D6] mt-2 pt-2 border-t border-white/10">
             Note: {estimate.stageNote}
@@ -340,7 +318,7 @@ ${estimate.v1Skipped.map((item) => `- ${item}`).join("\n")}
       {/* Included in V1 */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1A6] mb-2">
-          Included in Version 1
+          Suggested for your first release
         </div>
         <ul className="space-y-1.5">
           {estimate.v1Included.map((item) => (
@@ -355,7 +333,7 @@ ${estimate.v1Skipped.map((item) => `- ${item}`).join("\n")}
       {/* Skipped to Save Budget */}
       <div>
         <div className="text-[11px] font-mono uppercase tracking-wider text-[#8E8E93] mb-2">
-          What We Recommend Skipping For Now
+          What can wait
         </div>
         <ul className="space-y-1.5">
           {estimate.v1Skipped.map((item) => (
@@ -378,7 +356,7 @@ ${estimate.v1Skipped.map((item) => `- ${item}`).join("\n")}
         {!emailSent && showEmailForm ? (
           <form onSubmit={handleSendBlueprint} className="space-y-2">
             <p className="text-xs leading-relaxed text-[#A1A1A6]">
-              We use your email and estimator answers to respond to your request.{" "}
+              We use your email and planner answers to respond to your request.{" "}
               <Link href="/privacy" className="underline underline-offset-4 hover:text-white">
                 Privacy Policy
               </Link>
